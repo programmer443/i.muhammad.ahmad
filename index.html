@@ -573,7 +573,7 @@ body{font-size:16px}
           <ul class="facts">
             <li><span>Work</span><span>Four-plus years as a Software Engineer at NETSOL Technologies (native iOS and Android), plus professional React Native work on apps such as Descon Guardian.</span></li>
             <li><span>Study</span><span>M.Sc. Web and Data Science, University of Koblenz, in progress.</span></li>
-            <li><span>Live</span><span>15 apps I built or worked on are live on the App Store and Google Play, plus open-source mobile security tooling.</span></li>
+            <li><span>Live</span><span>16 apps I built or worked on are live on the App Store and Google Play, plus open-source mobile security tooling.</span></li>
           </ul>
           <div class="cta"><a class="btn solid" href="#work">See the work <span class="ar">→</span></a><a class="btn" href="#contact">Get in touch</a></div>
         </div>
@@ -612,9 +612,9 @@ body{font-size:16px}
   <div class="wrap pf">
     <div>
       <p class="z">z −01 · Live proof</p>
-      <h2>15 apps you can <em>download today</em></h2>
+      <h2>16 apps you can <em>download today</em></h2>
       <p class="shp">Apps I built or worked on, live on the App Store and Google Play. Tap an icon to open the real listing.</p>
-      <div class="nums"><div><b>15</b><span>live store apps</span></div><div><b>7</b><span>open-source packages</span></div><div><b>7</b><span>live websites below</span></div></div>
+      <div class="nums"><div><b>16</b><span>live store apps</span></div><div><b>7</b><span>open-source packages</span></div><div><b>9</b><span>live websites below</span></div></div>
     </div>
     <ul class="live" id="live" aria-label="Live apps"></ul>
   </div>
@@ -929,7 +929,7 @@ const APPS={
     ['Platform','Native iOS','phone'],['Persistence','Realm offline persistence','db'],['Security','Biometric login','lock'],['Network','Real-time request status','net'],['State','MVVM','flow'],['Interface','SwiftUI · forms · approvals','']]},
   nx:{name:'Noxaro',icon:AP+'noxaro-logo.svg',bg:'#0b0e1a',fg:'#eef1ff',store:'noxaro.app',layers:[
     ['Platform','iOS · Android · Web','phone'],['Backend','Go services','srv'],['Admin','Admin panel · Next.js','web'],['Web','Public site · Next.js · TypeScript','globe'],['Interface','Two native mobile apps','']]},
-  tr:{name:'Tradr',icon:AP+'tradr-icon.png',bg:'#fff4ee',store:'tradr.com.au · pre-launch',layers:[
+  tr:{name:'Tradr',icon:AP+'tradr-icon.png',bg:'#fff4ee',store:'app.tradr.com.au',layers:[
     ['Platform','Responsive web','phone'],['Backend','APIs and data layer','srv'],['Flows','Discovery · quotes · projects','flow'],['Interface','Next.js · React','']]},
   vc:{name:'ViewConnect',icon:AP+'ios.viewconnect-icon.jpg',bg:'#071226',fg:'#e8f0ff',store:'App Store',layers:[
     ['Platform','iPhone and iPad','phone'],['Data','Live flight tracking','sig'],['Map','Mapbox interactive map','pin'],['3D','ARKit · 3D aircraft models','cube'],['Interface','SwiftUI, built from Figma','']]},
@@ -975,9 +975,9 @@ const ART=[
    role:'Client project, published on the App Store.',
    pts:['Background audio engine with AVFoundation','Voice interaction backed by OpenAI APIs','Firebase backend','In-app purchases and a credit-based payment system'],
    shots:sh('ios.gopractice',5),links:[['App Store','https://apps.apple.com/us/app/go-practice-music/id6748659586']]},
-  {id:'tr',title:'Tradr',chips:['Product build','Marketplace','Web','Pre-launch'],
+  {id:'tr',title:'Tradr',chips:['Product build','Marketplace','Web','Live web app'],
    lead:'A marketplace for Australia that connects homeowners and builders with local tradespeople through video portfolios.',
-   role:'I built the web app and its backend with Next.js, using AI-assisted development. The public site is currently a pre-launch waitlist.',
+   role:'I built the web app and its backend with Next.js, using AI-assisted development. The web app is live at app.tradr.com.au, with separate journeys for tradies, apprentices, homeowners and builders.',
    pts:['Next.js and React web app','Backend and data layer','Product flows around tradie discovery, quotes and project tracking'],
    links:[['tradr.com.au','https://tradr.com.au/'],['See the website ↓','#web',1]]}
 ];
@@ -1139,15 +1139,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if
 showPlay(0);
 
 /* Live proof */
-const LIVE=[['Descon Guardian','ios.descon-icon.jpg',AS+'6764770373','Professional'],['Altitude','ios.altitude-icon.jpg','https://apps.apple.com/us/app/altitude-my-elevation-gps/id6743459333','iOS app'],['Prayer Times','ios.prayer-icon.jpg','https://apps.apple.com/us/app/prayer-times-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D9%82%D8%A8%D9%84%D8%A9/id6745440688','iOS app'],['SAM Onboarding','ios.sam-icon.jpg',AS+'6496970947','Client'],['ViewConnect','ios.viewconnect-icon.jpg','https://apps.apple.com/us/app/viewconnect-sky-tourist/id6479976322','Part-time role'],['Go Practice','ios.gopractice-icon.jpg','https://apps.apple.com/us/app/go-practice-music/id6748659586','Client'],...PLAY.map(p=>[p[0],p[2]+'-icon.png',GP+p[2],'Own app'])];
+const LIVE=[['Descon Guardian','ios.descon-icon.jpg',AS+'6764770373','Professional'],['Altitude','ios.altitude-icon.jpg','https://apps.apple.com/us/app/altitude-my-elevation-gps/id6743459333','iOS app'],['Sim2day','ios.sim2day-icon.jpg','https://apps.apple.com/ch/app/sim2day/id6752615290','Client app'],['Prayer Times','ios.prayer-icon.jpg','https://apps.apple.com/us/app/prayer-times-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D9%82%D8%A8%D9%84%D8%A9/id6745440688','iOS app'],['SAM Onboarding','ios.sam-icon.jpg',AS+'6496970947','Client'],['ViewConnect','ios.viewconnect-icon.jpg','https://apps.apple.com/us/app/viewconnect-sky-tourist/id6479976322','Part-time role'],['Go Practice','ios.gopractice-icon.jpg','https://apps.apple.com/us/app/go-practice-music/id6748659586','Client'],...PLAY.map(p=>[p[0],p[2]+'-icon.png',GP+p[2],'Own app'])];
 $('#live').innerHTML=LIVE.map(([n,i,u,l])=>`<li><a href="${u}" rel="noopener"><img src="${AP}${i}" alt="" width="62" height="62" loading="lazy"><b>${n}</b><small>${l}</small></a></li>`).join('');
 
 /* Web laptop */
 const SITES=[
   ['noxaro','Noxaro','noxaro.app','Product build','Public website for the Noxaro VPN product, built by me with AI-assisted development alongside the two apps, the Go backend and the admin panel.','https://noxaro.app/','Next.js · TypeScript · Vercel'],
-  ['tradr','Tradr','tradr.com.au','Product build · pre-launch','A marketplace connecting Australian homeowners and builders with local tradespeople. I built the web app and backend in Next.js; the public page is currently a pre-launch waitlist.','https://tradr.com.au/','Next.js web app · pre-launch'],
+  ['tradr-app','Tradr web app','app.tradr.com.au','Product build','The live Tradr web app, where tradies, apprentices, homeowners and builders each pick their own journey. I built the web app and its backend in Next.js with AI-assisted development.','https://app.tradr.com.au/','Next.js · React'],
+  ['tradr','Tradr','tradr.com.au','Product build','The public marketing site for Tradr, a marketplace connecting Australian homeowners and builders with local tradespeople through video portfolios.','https://tradr.com.au/','Next.js'],
   ['elines','Eline','elines.co.uk','Freelance','An e-commerce marketplace for UK and US shoppers: categories, wishlist, cart and wholesale enquiries.','https://elines.co.uk/','Next.js · Vercel'],
   ['profileguard','ProfileGuard','profileguardlabs.com','Product build','A browser risk-intelligence platform that analyses browser fingerprints and session signals. I built it in Next.js and TypeScript with Clerk authentication, a Prisma data layer, Stripe subscriptions and Fingerprint integration. Figures on the product site are its marketing and are not repeated here.','https://profileguardlabs.com/','Next.js · TypeScript · Clerk · Prisma · Stripe'],
+  ['profileguard-app','ProfileGuard web app','app.profileguardlabs.com','Product build','The ProfileGuard web app: sign-up with Clerk, then test links, an SDK and visitor logs with bot, VPN, proxy and Tor flags.','https://app.profileguardlabs.com/sign-up','Next.js · Clerk · Prisma · Stripe'],
   ['alaegis','Al Aegis','alaegisgroup.com','Web build','The website of a corporate-services firm in Dubai: company formation, PRO services, banking support and guides to mainland, free-zone and offshore setup. Multilingual, with locale routing.','https://alaegisgroup.com/en','Next.js 16 · React 19 · Tailwind CSS · Framer Motion'],
   ['orhan','Orhan Traders','orhan-traders.netlify.app','Web build','The website of a China sourcing and export business: supplier discovery, quality checks, warehousing and freight to Pakistan and worldwide.','https://orhan-traders.netlify.app/en','Next.js 16 · Tailwind CSS 4 · three.js · Netlify'],
   ['descon','Descon Guardian','app.desconguardian.com','Professional project','The Descon Guardian HSE platform on the web, where teams sign in. I worked on the Descon Guardian mobile app for iOS and Android in a team, and did frontend work on this web app in Next.js.','https://app.desconguardian.com/','Sign-in required · app on App Store and Google Play']
@@ -1179,6 +1181,7 @@ tEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 const PR=[
   ['mPOS','mobile','NETSOL Technologies, fintech','An iOS point-of-sale finance app.','Swift / UIKit / Storyboard',1],
   ['mDAAS','mobile','NETSOL Technologies, fintech','An Android finance point-of-sale app with dynamic themes, real-time notifications, a file picker and number-plate text recognition.','Java / SignalR / Google ML Kit',1],
+  ['Sim2day','mobile','Client app','A travel eSIM app: choose a data plan and install and activate the eSIM in a few steps, with localisation, biometric unlock and Keychain storage.','React Native / TypeScript / i18next','','https://apps.apple.com/ch/app/sim2day/id6752615290','App Store'],
   ['iClaim','mobile','Client project','A cross-platform insurance-claim app with real-time notifications, image upload and secure sign-in.','Flutter / GetX / MVVM / Firebase'],
   ['Prayer Times','mobile','iOS app · Tech Atlas LLC','Prayer times for your location, a Qibla compass and Adhan notifications.','Swift / SwiftUI','','https://apps.apple.com/us/app/prayer-times-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D9%82%D8%A8%D9%84%D8%A9/id6745440688','App Store'],
   ['QiblaApp','mobile','Independent app','Qibla direction from the on-device compass, with Hijri and Gregorian calendars in Arabic and English.','SwiftUI / MVVM / Core Location'],

@@ -1,423 +1,1250 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> MAM - Personal Portfolio Website </title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ahmad</title>
+<meta name="description" content="Muhammad Ahmad, mobile software engineer in Koblenz, Germany. iOS, Android and React Native apps, AI features and mobile app security. Live App Store and Google Play apps, case studies, open-source security tooling and contact.">
+<meta property="og:title" content="Muhammad Ahmad, mobile software engineer">
+<meta property="og:description" content="I build the apps you see, and the layers you don't. X-ray the page to see what's underneath.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c6ff3d' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c6ff3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Ahmad","jobTitle":"Software Engineer (Mobile)","address":{"@type":"PostalAddress","addressLocality":"Koblenz","addressCountry":"DE"},"alumniOf":"National University of Sciences and Technology (NUST)","knowsAbout":["iOS","Swift","SwiftUI","UIKit","Android","Kotlin","Jetpack Compose","React Native","Mobile security"],"sameAs":["https://www.linkedin.com/in/muhammadahmaddeveloper/","https://github.com/programmer443","https://www.npmjs.com/~programmer443","https://muhammadahmaddeveloper.medium.com"]}
+</script>
+<style>
+/* IDEA   X-ray. Every block on the page has a surface and the engineering underneath it.
+          The cursor is a lens that reveals the blueprint layer; scrolling descends through z-depths;
+          the hero phone comes apart into its architecture layers as you scroll.
+   COLOUR graphite black, warm paper ink, one signal lime for anything "underneath" or active
+   TYPE   Geist (text), Geist Mono (labels, blueprint), Instrument Serif italic (one accent word) */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#111113;--bg3:#18181b;--ink:#f2f0ea;--mut:#a09e97;--dim:#6b6a65;--line:#25252a;--acc:#c6ff3d;--acc-d:rgba(198,255,61,.12);--on:#0b0b0c;--blue:#8aa8ff;--orange:#ff8a5c;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--acc);color:var(--on)}
+a{color:inherit}
+h1,h2,h3{line-height:1;letter-spacing:-.035em;text-wrap:balance;margin:0;font-weight:600}
+h2{font-size:clamp(40px,6vw,84px)}
+h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:66ch}
+.mono{font-family:var(--mono)}
+.band{position:relative;padding-block:clamp(72px,10vw,150px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(calc(5vw + 40px),18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font:500 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--bg3);color:var(--ink);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn.solid{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.btn.solid:hover{background:#d8ff70}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(3px)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-    <!-- Swiper JS -->
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+/* Section heads */
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.z{display:flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);color:var(--acc);letter-spacing:.04em;text-transform:uppercase;margin:0 0 22px}
+.z::before{content:"";width:28px;height:1px;background:currentColor}
+.sh .shp{margin:0;color:var(--mut);font-size:17px}
 
+/* Top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 max(5vw,18px);background:rgba(11,11,12,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.mark i{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center}
+.mark i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.where{font:500 13px var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{color:var(--acc);font-weight:500}
+.bar .r{display:flex;align-items:center;gap:10px}
+.xbtn{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:500 13px var(--mono);cursor:pointer;white-space:nowrap}
+.xbtn .sw{width:34px;height:22px;border-radius:99px;background:#2a2a30;position:relative;transition:background .25s}
+.xbtn .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.xbtn[aria-pressed=true] .sw{background:var(--acc)}
+.xbtn[aria-pressed=true] .sw::after{transform:translateX(12px);background:var(--on)}
+.menu{display:none}
+@media(max-width:760px){.where{display:none}.bar .r .btn.solid{display:none}.menu{display:inline-flex}.xbtn .xl{display:none}.xbtn{padding-left:6px}}
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SPXJ4WKZ2"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+/* Depth rail */
+.rail{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:55;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font:500 12px var(--mono);color:var(--dim);padding:4px 0}
+.rail a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap;background:var(--bg3);border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--ink)}
+.rail a::after{content:"";width:14px;height:2px;border-radius:2px;background:currentColor;transition:width .3s,background .3s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a.cur{color:var(--acc)}
+.rail a.cur::after{width:28px}
+@media(max-width:1000px){.rail{display:none}.band{padding-right:max(5vw,18px)}}
+.sheet{position:fixed;inset:64px 0 auto 0;z-index:58;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px max(5vw,18px) 20px;display:none}
+.sheet.open{display:grid}
+.sheet a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:20px;font-weight:500;display:flex;justify-content:space-between}
+.sheet a small{font:500 13px var(--mono);color:var(--dim)}
 
-        gtag('config', 'G-4SPXJ4WKZ2');
-    </script>
+/* X-ray layer */
+.xr{position:relative;isolation:isolate}
+.under{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;clip-path:circle(var(--r) at var(--x,50%) var(--y,50%));transition:--r .35s cubic-bezier(.2,.8,.2,1);
+  background-color:var(--bg);background-image:linear-gradient(var(--acc-d) 1px,transparent 1px),linear-gradient(90deg,var(--acc-d) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--mono)}
+.card-x .under{border-radius:inherit}
+@media(hover:hover) and (pointer:fine){.xr:hover>.under{--r:118px}.xr:has(a:hover,button:hover,input:hover,label:hover)>.under{--r:0px}}
+.xall .under{--r:220vmax;transition-duration:.9s}
+.under h1,.under h2,.under h3{font-family:"Geist",system-ui,sans-serif}
+.pkg .under h3{font-family:var(--mono)}
+.ol{color:transparent;-webkit-text-stroke:1px var(--acc)}
+.uh{font:500 13px var(--mono);color:var(--acc);margin:0 0 14px;letter-spacing:.02em}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0;font-size:14.5px;line-height:1.45}
+.spec dt{color:var(--acc)}
+.spec dd{margin:0;color:var(--ink)}
+.lens{position:fixed;left:0;top:0;z-index:70;width:236px;height:236px;margin:-118px 0 0 -118px;border-radius:50%;border:1px solid var(--acc);pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.lens::before{content:"x-ray";position:absolute;left:50%;top:-11px;transform:translateX(-50%);font:500 11px var(--mono);color:var(--on);background:var(--acc);padding:2px 7px;border-radius:99px;letter-spacing:.06em}
+.lens::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--acc)}
+.lens.on{opacity:1;transform:scale(1)}
+.xall .lens{opacity:0!important}
 
+/* Hero */
+.hero{position:relative;height:250vh}
+.pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px max(calc(5vw + 40px),18px) 24px max(5vw,18px);overflow:hidden}
+.pin::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 75% 45%,rgba(198,255,61,.07),transparent 70%)}
+.hwrap{max-width:1360px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hx .surf,.hx .uin{padding:28px 28px 28px 0}
+.kick{display:flex;align-items:center;gap:10px;font:500 13px/20px var(--mono);color:var(--mut);margin:0 0 22px;letter-spacing:.03em}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(198,255,61,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(198,255,61,0)}100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}}
+.hero h1{font-size:clamp(58px,8.4vw,136px);line-height:.9;letter-spacing:-.055em}
+.hero h1 em{letter-spacing:-.02em}
+.role{font-size:clamp(19px,1.6vw,23px);line-height:1.4;margin:26px 0 26px;max-width:32ch;color:#dedcd5}
+.role b{color:var(--acc);font-weight:500}
+.facts{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:0;border-top:1px solid var(--line);max-width:560px}
+.facts li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:#d8d6cf}
+.facts li span:first-child{font:500 12.5px/1.9 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hx .uin h1{margin-top:0}
+.hx .spec{margin-top:26px;max-width:600px}
+.hdev{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center}
+.hmeta{display:grid;gap:14px}
+.depth{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.depth b{font:500 28px var(--mono);color:var(--acc);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:1px;font-size:13px}
+.legend li{display:grid;gap:1px;padding:7px 10px;border-radius:8px;border-left:2px solid transparent;cursor:default;transition:background .2s,border-color .2s}
+.legend li:hover,.legend li.hi{background:var(--bg3);border-left-color:var(--acc)}
+.legend b{font-weight:600}
+.legend span{font:400 11.5px/1.35 var(--mono);color:var(--dim)}
+.legend a{color:var(--acc)}
+.hint{font:500 12px var(--mono);color:var(--dim);text-align:center;margin:18px 0 0;letter-spacing:.03em}
+.hint kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.scrollcue{position:absolute;left:50%;bottom:18px;width:1px;height:42px;background:linear-gradient(var(--acc),transparent);transform-origin:top;animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Device */
+.stage{position:relative;perspective:1700px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rig{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.ly{position:absolute;transform-style:preserve-3d;transition:box-shadow .2s,border-color .2s}
+.chassis{inset:0;border-radius:calc(var(--w)*.16);background:linear-gradient(150deg,#3a3c44,#141518 55%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2),inset 0 0 0 calc(var(--w)*.012) #050506,0 40px 80px -20px rgba(0,0,0,.8)}
+.chassis::after{content:"";position:absolute;right:calc(var(--w)*-.012);top:24%;width:calc(var(--w)*.012);height:12%;border-radius:2px;background:#2a2c33}
+.pane,.screen{left:calc(var(--w)*.04);top:calc(var(--w)*.04);width:calc(var(--w)*.92);height:calc(var(--h) - var(--w)*.08);border-radius:calc(var(--w)*.125)}
+.pane{background-color:rgba(198,255,61,.035);background-image:linear-gradient(rgba(198,255,61,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,61,.11) 1px,transparent 1px);background-size:14px 14px;border:1px solid rgba(198,255,61,.5);display:grid;place-items:center;backdrop-filter:blur(1px)}
+.pane svg{width:34%;height:auto;opacity:.65;stroke:var(--acc);fill:none;stroke-width:1.3}
+.ly.hi{border-color:#fff!important;box-shadow:0 0 0 2px var(--acc),0 0 40px rgba(198,255,61,.25)}
+.tag{position:absolute;left:0;bottom:calc(100% + 6px);display:flex;gap:8px;align-items:center;white-space:nowrap;padding:4px 10px;border-radius:7px;background:var(--ink);color:var(--on);font:500 12px/1.25 var(--mono);box-shadow:0 2px 12px rgba(0,0,0,.4);opacity:var(--t);pointer-events:none}
+.tag b{font-family:"Geist",sans-serif;font-weight:600}
+.narrow .tag .s{display:none}
+.ly.hi .tag{background:var(--acc)}
+.screen{overflow:hidden;background:#fff;color:#0a1030;font-size:calc(var(--w)*.043);line-height:1.3;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,.5);font-family:"Geist",system-ui,sans-serif}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:inherit;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:1.15em 1.9em .3em;font-weight:600;font-size:.95em;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.sb .di{position:absolute;left:50%;top:.75em;width:7em;height:1.9em;transform:translateX(-50%);background:#000;border-radius:1em}
+.sb .ic{display:flex;gap:.35em;align-items:center}
+.sb .bat{width:1.9em;height:.9em;border:1.5px solid currentColor;border-radius:.3em;position:relative;opacity:.9}
+.sb .bat::after{content:"";position:absolute;inset:1.5px;right:30%;background:currentColor;border-radius:1px}
+.sb .sig{display:flex;gap:1.5px;align-items:flex-end;height:.85em}
+.sb .sig i{width:.22em;background:currentColor;border-radius:1px}
+.hb{height:.32em;width:36%;margin:.5em auto .7em;border-radius:1em;background:currentColor;opacity:.85;flex:none}
+.pad{padding:.4em 1.3em;flex:1;display:flex;flex-direction:column;gap:.7em;overflow:hidden}
+.illus{font-size:.72em;opacity:.55;text-align:center;flex:none}
+.back{border:0;background:none;color:inherit;font:inherit;font-weight:600;padding:.2em 0;cursor:pointer;text-align:left;opacity:.8}
+.home{background:radial-gradient(120% 70% at 15% 0%,#2c2f37 0%,#141518 55%,#0b0b0c 100%);color:#fff}
+.home .wid{margin:1.2em 1.3em .4em;padding:1em 1.1em;border-radius:1.3em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.home .wid .t{font-size:2.6em;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:#c6ff3d}
+.home .wid .s{opacity:.7;margin-top:.3em}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1em .6em;padding:1em 1.2em;flex:1;align-content:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:.35em;border:0;background:none;color:#fff;font:inherit;font-size:.82em;cursor:pointer;padding:0;text-decoration:none}
+.app .ico{width:3.9em;height:3.9em;border-radius:1.05em;display:grid;place-items:center;box-shadow:0 .25em .7em rgba(0,0,0,.35);transition:transform .2s}
+.app .ico svg{width:56%;height:56%;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app:hover .ico{transform:translateY(-2px) scale(1.04)}
+.app:focus-visible{outline:2px solid #c6ff3d;outline-offset:2px;border-radius:.6em}
+.h{font-size:1.75em;font-weight:700;letter-spacing:-.02em}
+.card{border-radius:1em;padding:.8em .9em;background:#f1f3fb}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.65em 0;border-bottom:1px solid #e6e9f5}
+.row small{display:block;opacity:.6}
+.chip{font-size:.78em;font-weight:600;padding:.25em .6em;border-radius:1em;white-space:nowrap}
+.c-ok{background:#ddf6e6;color:#0b6b35}.c-wait{background:#fff1d6;color:#8a5a00}.c-rev{background:#e3e8ff;color:#1f3bd1}
+.big{font-size:2em;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pbtn{margin-top:auto;border-radius:1em;padding:.85em;text-align:center;font-weight:600;background:#0a1030;color:#fff;display:flex;gap:.5em;align-items:center;justify-content:center}
+.pbtn svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:2}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eef0f8;border-radius:.7em;padding:.2em;font-weight:600;font-size:.9em;text-align:center}
+.seg span{padding:.4em;border-radius:.55em}.seg span:first-child{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.banner{display:flex;gap:.5em;align-items:center;font-size:.85em;padding:.55em .8em;border-radius:.8em;background:#0a1030;color:#fff}
+.vc{background:#071226;color:#e8f0ff}
+.vc .map{position:relative;flex:1;margin:0 -1.3em;overflow:hidden}
+.vc .map svg{position:absolute;inset:0;width:100%;height:100%}
+.vc .card{background:rgba(255,255,255,.08);color:#fff}
+.gp{background:#fff7f2}
+.nx{background:#0b0e1a;color:#eef1ff}
+.nx .card{background:rgba(255,255,255,.07)}
+.ring{margin:.6em auto;width:11em;height:11em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1f45ff 0 52%,rgba(31,69,255,.25) 53% 70%,rgba(31,69,255,.1) 71% 100%)}
+.ring .core{display:grid;justify-items:center;gap:.15em;text-align:center}
+.ring svg{width:2.2em;height:2.2em;stroke:#fff;fill:none;stroke-width:2}
+.ring small{opacity:.7;font-variant-numeric:tabular-nums}
+.tr .url{margin:.2em 1.2em .3em;padding:.45em;border-radius:.7em;background:#eef0f6;text-align:center;font-size:.85em;color:#4a5275}
+.srch{display:flex;gap:.5em;align-items:center;padding:.65em .8em;border-radius:.8em;border:1.5px solid #e3e6f0}
+.srch svg{width:1.2em;height:1.2em;stroke:#0a1030;fill:none;stroke-width:2}
+.tcard{display:flex;gap:.7em;align-items:center}
+.tcard i{width:3.6em;height:2.6em;border-radius:.6em;display:grid;place-items:center;flex:none}
+.tcard i svg{width:1.1em;fill:#0a1030}
+.tcard small{display:block;opacity:.6}
+.wave{display:flex;align-items:center;gap:.22em;height:4.5em}
+.wave i{flex:1;border-radius:1em;background:#ff5a36}
+.play{width:4.2em;height:4.2em;border-radius:50%;background:#0a1030;display:grid;place-items:center;margin:0 auto}
+.play svg{width:40%;fill:#fff}
+
+/* Teardowns */
+.td{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.sticky{position:sticky;top:72px;height:calc(100svh - 88px);max-height:920px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sticky .stage{flex:1}
+.sticky .now{font:500 12px var(--mono);color:var(--dim);text-align:center;letter-spacing:.05em;text-transform:uppercase}
+.sticky .now b{color:var(--acc);font-weight:500}
+.tg{align-self:center;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg3);border:1px solid var(--line)}
+.tg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--mut);font:500 14px inherit;font-family:inherit;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.art{min-height:90svh;padding-block:8svh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line)}
+.art:first-child{border-top:0;padding-top:0}
+.anum{font:500 12.5px var(--mono);color:var(--dim);margin:0 0 18px;letter-spacing:.04em;text-transform:uppercase}
+.anum b{color:var(--acc);font-weight:500}
+.card-x{border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));overflow:hidden}
+.card-x>.surf,.card-x>.under>.surf{padding:clamp(22px,3vw,36px)}
+.art h3{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.045em}
+.art .k{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+.art .k span{font:500 12.5px var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.art .k span.who{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.alead{font-size:clamp(19px,1.6vw,22px);line-height:1.4;color:#e4e2db}
+.art .mine{color:var(--mut);margin:0}
+.art .mine b{color:var(--ink);font-weight:600}
+.wire{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wire li{position:relative;border:1px solid rgba(198,255,61,.45);border-radius:10px;padding:8px 12px;background:rgba(11,11,12,.75);font-size:13px;line-height:1.35}
+.wire li b{display:block;color:var(--acc);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.pts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.pts li{display:grid;grid-template-columns:24px minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line);color:#d6d4cd}
+.pts li::before{content:"→";color:var(--acc);font-family:var(--mono)}
+.stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;padding:0;list-style:none;font:400 13px var(--mono);color:var(--dim)}
+.stack b{color:var(--mut);font-weight:500}
+.more{font-size:15px;color:var(--mut);margin-top:16px}
+.more a{color:var(--acc)}
+.art-dev{display:none}
+.disclaim{font:400 13px var(--mono);color:var(--dim);margin-top:20px}
+
+/* Play apps: real store assets */
+.sw2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:2px;position:sticky;top:90px}
+.alist button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px 10px;border-radius:14px;border:1px solid transparent;background:none;color:var(--mut);font:500 15.5px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.alist button small{display:block;font:400 12px var(--mono);color:var(--dim);margin-top:3px}
+.alist img{width:44px;height:44px;border-radius:11px;display:block}
+.alist button:hover{background:var(--bg2);color:var(--ink)}
+.alist button[aria-selected=true]{background:var(--bg3);border-color:var(--line);color:var(--ink)}
+.alist button[aria-selected=true] small{color:var(--acc)}
+.apane{display:grid;gap:22px}
+.ainfo{border-radius:22px}
+.ainfo .surf,.ainfo .under .surf{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 24px}
+.ainfo .ico{width:84px;height:84px;border-radius:21px;display:block;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+.ainfo .ghost{width:84px;height:84px;border-radius:21px;border:1px dashed var(--acc);display:grid;place-items:center;font-size:11px;color:var(--acc)}
+.ainfo h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em}
+.ainfo .cat{font:500 12.5px var(--mono);color:var(--dim);margin:6px 0 8px}
+.ainfo p{font-size:15.5px;color:var(--mut);margin:0}
+.ainfo .spec{font-size:12.5px;gap:3px 14px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.shots img{flex:none;width:clamp(170px,17vw,232px);aspect-ratio:600/1067;height:auto;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;background:var(--bg2);animation:fade .4s ease both}
+.shots img:nth-child(2){animation-delay:.05s}.shots img:nth-child(3){animation-delay:.1s}.shots img:nth-child(4){animation-delay:.15s}
+.src{font:400 12.5px var(--mono);color:var(--dim);margin:0}
+.src a{color:var(--acc)}
+.dock{display:flex;justify-content:space-around;margin:0 1em .2em;padding:.7em .6em;border-radius:1.6em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.dock a{display:block;width:3.6em;height:3.6em;border-radius:1em;overflow:hidden;box-shadow:0 .25em .7em rgba(0,0,0,.35);transition:transform .2s}
+.dock a:hover{transform:translateY(-2px) scale(1.05)}
+.dock img{width:100%;height:100%;display:block}
+
+/* Security lab */
+.lab{background:var(--bg2);border-block:1px solid var(--line)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+.threats{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px;align-self:start}
+.threats button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mut);font:500 15.5px/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.threats button:hover{background:var(--bg3);color:var(--ink)}
+.threats button span{font:500 12px var(--mono);color:var(--dim);white-space:nowrap}
+.threats button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.threats button[aria-pressed=true] span{color:var(--on)}
+.threats h4{margin:18px 0 6px 14px;font:500 11.5px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.threats h4:first-of-type{margin-top:12px}
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.pkg{transition:opacity .3s,transform .3s,border-color .3s}
+.pkg .surf,.pkg .under .surf{padding:24px;display:flex;flex-direction:column;height:100%}
+.pkg.dim{opacity:.22}
+.pkg.lit{border-color:var(--acc);transform:translateY(-2px)}
+.pkg h3{font:500 18px/1.25 var(--mono);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pkg .meta{font:400 12.5px var(--mono);color:var(--dim);margin:8px 0 12px}
+.pkg p{font-size:15px;color:var(--mut);margin:0 0 16px}
+.pkg .lk{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pkg .lk a{font:500 13px var(--mono);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.pkg .lk a:hover{border-color:var(--acc);color:var(--acc)}
+.cov{list-style:none;padding:0;margin:0;display:grid;gap:5px;font-size:12.5px}
+.cov li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px}
+.cov li::before{content:"■";color:var(--acc);font-size:9px;line-height:1.9}
+
+/* Index (all projects) */
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.flt button{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:500 14px inherit;font-family:inherit;cursor:pointer}
+.flt button span{font-family:var(--mono);font-size:12px;color:var(--dim);margin-left:6px}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.flt button[aria-pressed=true] span{color:var(--on);opacity:.6}
+.ix{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ix li{display:grid;grid-template-columns:3em minmax(0,11em) minmax(0,1fr) minmax(0,15em) 5em;gap:18px;align-items:baseline;padding:18px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+.ix li:hover{background:var(--bg2)}
+.ix li[hidden]{display:none}
+.ix .n{font:400 12px var(--mono);color:var(--dim)}
+.ix .ty{font:500 12px var(--mono);color:var(--dim)}
+.ix .ty.pro{color:var(--acc)}
+.ix h3{font-size:19px;letter-spacing:-.015em}
+.ix p{font-size:15px;color:var(--mut);margin:4px 0 0}
+.ix .st{font:400 12.5px var(--mono);color:var(--mut)}
+.ix a{font:500 13px var(--mono);color:var(--acc);text-decoration:none;justify-self:end}
+.ix a:hover{text-decoration:underline}
+.small-repos{font-size:15px;color:var(--mut);margin-top:26px;max-width:none}
+.small-repos a{color:var(--ink)}
+
+/* Commit log */
+.hist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.hist>div:first-child{position:sticky;top:110px;align-self:start}
+.lanes{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font:500 12.5px var(--mono);color:var(--mut)}
+.lanes span{display:inline-flex;align-items:center;gap:8px}
+.lanes i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c)}
+.log{list-style:none;padding:0;margin:0;position:relative;--l0:var(--acc);--l1:var(--blue);--l2:var(--orange);
+  background:linear-gradient(var(--l2),var(--l2)) 13px 0/1.5px 100% no-repeat,linear-gradient(var(--l0),var(--l0)) 37px 0/1.5px 100% no-repeat,linear-gradient(var(--l1),var(--l1)) 61px 0/1.5px 100% no-repeat}
+.log li{position:relative;padding:22px 0 22px 96px}
+.log li+li{border-top:1px dashed var(--line)}
+.log .node{position:absolute;top:27px;left:calc(var(--lane)*24px + 7px);width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.log li.cur .node{background:var(--c);box-shadow:0 0 0 5px rgba(255,138,92,.18)}
+.log .ref{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12.5px var(--mono);color:var(--dim);margin-bottom:6px}
+.log .ref .br{color:var(--c)}
+.log .head{background:var(--acc);color:var(--on);padding:1px 8px;border-radius:99px}
+.log p{margin:0;font-size:18px;line-height:1.4}
+.log small{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:clamp(64px,8vw,110px)}
+.princ>div{padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+.princ .pn{font:500 12px var(--mono);color:var(--acc);margin-bottom:28px}
+.princ h3{font-size:23px;letter-spacing:-.025em;margin-bottom:12px}
+.princ p{color:var(--mut);font-size:15.5px;margin:0}
+
+/* Contact */
+.contact{overflow:hidden}
+.contact::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:radial-gradient(50% 50% at 50% 50%,rgba(198,255,61,.12),transparent 70%);pointer-events:none}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end;position:relative}
+.contact h2{font-size:clamp(52px,9vw,150px);line-height:.9;letter-spacing:-.055em}
+.cx .surf,.cx .uin{padding:10px 10px 10px 0}
+.contact .lede{color:var(--mut);font-size:18px;margin-top:26px;max-width:46ch}
+.form{background:var(--ink);color:var(--on);border-radius:24px;padding:clamp(22px,3vw,32px);display:grid;gap:16px}
+.form fieldset{border:0;padding:0;margin:0}
+.form legend{font-weight:600;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid #c9c6bd;font-weight:500;font-size:15px;cursor:pointer}
+.opts input:checked+span{background:var(--on);color:var(--ink);border-color:var(--on)}
+.opts input:focus-visible+span{outline:2px solid var(--on);outline-offset:2px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#e4e1d8;font:500 14.5px var(--mono);overflow-wrap:anywhere}
+.mail button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--on);background:none;color:var(--on);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.form .go{background:var(--on);border-color:var(--on);color:var(--acc);justify-content:center}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.socials a{text-decoration:none;font:500 14px var(--mono);padding:10px 16px;border-radius:999px;border:1px solid var(--line);transition:.2s}
+.socials a:hover{border-color:var(--acc);color:var(--acc)}
+footer{padding:28px max(5vw,18px);font:400 12.5px var(--mono);color:var(--dim);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Live proof */
+.proof{padding-block:clamp(56px,7vw,100px);border-block:1px solid var(--line);background:var(--bg2)}
+.pf{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pf h2{font-size:clamp(34px,4.4vw,60px)}
+.pf .shp{color:var(--mut);margin:18px 0 0;font-size:16px}
+.live{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 10px}
+.live a{display:grid;justify-items:center;gap:7px;text-align:center;text-decoration:none;padding:6px 2px;border-radius:14px;transition:background .2s}
+.live a:hover{background:var(--bg3)}
+.live img{width:62px;height:62px;border-radius:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.8);transition:transform .25s}
+.live a:hover img{transform:translateY(-3px) scale(1.05)}
+.live b{font-size:13px;font-weight:500;line-height:1.2}
+.live small{font:400 10.5px/1.3 var(--mono);color:var(--dim)}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+.nums div{display:grid}
+.nums b{font:500 34px/1 var(--mono);color:var(--acc);letter-spacing:-.03em}
+.nums span{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* Services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv{padding:28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.sv:hover{border-color:#3a3a40;transform:translateY(-2px)}
+.sv .sn{font:500 12px var(--mono);color:var(--acc);margin:0 0 34px}
+.sv h3{font-size:24px;letter-spacing:-.025em;margin-bottom:12px}
+.sv>p{color:var(--mut);font-size:15.5px}
+.sv .pf2{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font:400 12.5px/1.6 var(--mono);color:var(--dim);margin-bottom:0}
+.sv .pf2 a{color:var(--ink)}
+.sv .pf2 a:hover{color:var(--acc)}
+.sv.eng{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sv.eng .sn{color:var(--on)}
+.sv.eng ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;font-size:15.5px}
+.sv.eng li{display:grid;grid-template-columns:20px minmax(0,1fr)}
+.sv.eng li::before{content:"→";font-family:var(--mono)}
+.sv.eng .btn{background:var(--on);color:var(--acc);border-color:var(--on);margin-top:auto;align-self:flex-start}
+
+/* Case-study proof */
+.art .shots{margin-top:24px}
+.art .shots img{width:clamp(150px,13vw,190px);aspect-ratio:auto;height:auto}
+.slinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.slinks a{font:500 13px var(--mono);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.slinks a:hover{border-color:var(--acc);color:var(--acc)}
+.slinks a.real{border-color:rgba(198,255,61,.4)}
+.spl .splc{flex:1;display:grid;place-content:center;justify-items:center;gap:.6em;text-align:center}
+.spl .splc img{width:6.5em;height:6.5em;border-radius:1.6em;box-shadow:0 .6em 1.6em rgba(0,0,0,.25)}
+.spl .splc b{font-size:1.4em;letter-spacing:-.02em}
+.spl .splc small{opacity:.6;font-size:.85em}
+.app .ico.img{background:none;overflow:hidden}
+.app .ico.img img{width:100%;height:100%;display:block}
+
+/* Web laptop */
+.webx{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.wtabs{display:grid;gap:4px;margin-bottom:26px}
+.wtabs button{display:grid;gap:3px;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid transparent;background:none;color:var(--mut);font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.wtabs button small{font:400 12px var(--mono);color:var(--dim)}
+.wtabs button:hover{background:var(--bg2);color:var(--ink)}
+.wtabs button[aria-selected=true]{background:var(--bg3);border-color:var(--line);color:var(--ink)}
+.wtabs button[aria-selected=true] small{color:var(--acc)}
+.wcap .wk{font:500 12px var(--mono);color:var(--acc);margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.wcap h3{font-size:30px;letter-spacing:-.03em;margin-bottom:10px}
+.wcap p{color:var(--mut);font-size:15.5px}
+.lap{position:relative;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.lid{background:#1a1b1f;border:1px solid #2e2f35;border-radius:20px 20px 0 0;padding:14px 14px 18px}
+.bbar{display:flex;align-items:center;gap:6px;padding:0 4px 10px}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#3a3b42}
+.bbar i:first-child{background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{flex:1;margin-left:12px;max-width:340px;padding:5px 12px;border-radius:7px;background:#0f1013;font:400 12px var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar span::before{content:"🔒 ";font-size:10px}
+.scrn{aspect-ratio:16/10;overflow-y:auto;border-radius:6px;background:#fff;scrollbar-width:none}
+.scrn::-webkit-scrollbar{display:none}
+.scrn img{width:100%;display:block}
+.base{height:18px;margin:0 -5%;background:linear-gradient(#2c2d33,#141518);border-radius:0 0 22px 22px;position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;transform:translateX(-50%);background:#0f1013;border-radius:0 0 10px 10px}
+.wnote{font:400 12.5px var(--mono);color:var(--dim);margin-top:26px}
+
+/* AI */
+.aig{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.aih{font:500 13px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px}
+.aic{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.aic li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line)}
+.aic b{font-weight:600;font-size:17px}
+.aic span{color:var(--mut);font-size:15.5px}
+.aic a{font:500 13px var(--mono);color:var(--acc);text-decoration:none;white-space:nowrap}
+.aiw{border-radius:24px}
+.aiw .surf,.aiw .under .surf{padding:30px}
+.aiw .aiq{font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:20px}
+.aiq em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--acc)}
+.aiw p{color:var(--mut);font-size:15.5px}
+.aiw .src2{font:400 12.5px/1.6 var(--mono);color:var(--dim);border-top:1px dashed var(--line);padding-top:14px;margin:0}
+.aiw .src2 a{color:var(--acc)}
+
+/* OWASP map */
+.owasp{margin-top:clamp(56px,7vw,96px)}
+.owasp h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;margin-bottom:8px}
+.owasp>p{color:var(--mut);margin-bottom:24px}
+.ow{width:100%;border-collapse:collapse;font-size:15px}
+.ow th{text-align:left;font:500 11.5px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+.ow td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut)}
+.ow td:first-child{font:500 13px var(--mono);color:var(--acc);white-space:nowrap}
+.ow td:nth-child(2){color:var(--ink);font-weight:500}
+.ow td:last-child{font:400 12.5px/1.6 var(--mono)}
+.reg{margin-top:24px;padding:20px 22px;border-radius:16px;border:1px dashed #3a3a40;color:var(--mut);font-size:15px}
+.reg b{color:var(--ink);font-weight:600}
+
+/* How I work */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;counter-reset:st}
+.steps li{background:var(--bg);padding:28px;counter-increment:st;transition:background .2s}
+.steps li:hover{background:var(--bg2)}
+.steps li::before{content:counter(st,decimal-leading-zero);display:block;font:500 12px var(--mono);color:var(--acc);margin-bottom:26px}
+.steps h3{font-size:21px;letter-spacing:-.02em;margin-bottom:10px}
+.steps p{color:var(--mut);font-size:15px;margin:0}
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,96px)}
+.faq h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.035em}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--acc);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 4px 20px;margin:0}
+.faq details a{color:var(--acc)}
+
+@media(max-width:1100px){.hdev{grid-template-columns:minmax(0,1fr)}.hmeta{display:none}}
+@media(max-width:899px),(max-height:600px){
+.hero{height:auto}
+.pin{position:static;height:auto;padding-top:96px;overflow:visible}
+.hwrap{grid-template-columns:minmax(0,1fr)}
+.hx .surf,.hx .uin{padding-right:0}
+.scrollcue{display:none}
+}
+@media(max-width:899px){
+.pf,.webx,.aig,.faq{grid-template-columns:minmax(0,1fr)}
+.svc,.steps{grid-template-columns:minmax(0,1fr)}
+.aic li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.aic span{grid-column:1/-1;grid-row:2}
+.aic a{grid-column:2;grid-row:1}
+.wtabs{display:flex;overflow-x:auto;gap:6px;margin-bottom:18px}
+.wtabs button{flex:none}
+.ow thead{display:none}
+.ow tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ow td{border:0;padding:0}
+.ow td:nth-child(3),.ow td:nth-child(4){grid-column:1/-1}
+}
+@media(max-width:899px){
+.sh,.td,.lab-grid,.hist,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.hist>div:first-child,.threats{position:static}
+.sticky{display:none}
+.art{min-height:0;padding-block:44px}
+.art-dev{display:block;margin:18px 0 6px}
+.princ{grid-template-columns:minmax(0,1fr)}
+.ix li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.ix .n{display:none}
+.ix .ty{grid-column:1/-1}
+.ix .st{grid-column:1}
+.ix a{grid-column:2;grid-row:2}
+}
+@media(max-width:899px){
+.sw2{grid-template-columns:minmax(0,1fr)}
+.alist{position:static;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.alist li{flex:none}
+.alist button{grid-template-columns:44px;padding:6px;width:auto}
+.alist button>span{display:none}
+.alist button[aria-selected=true]{border-color:var(--acc)}
+.ainfo .surf,.ainfo .under .surf{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px}
+.ainfo .ico,.ainfo .ghost{width:64px;height:64px;border-radius:16px}
+.ainfo .surf>.btn{grid-column:1/-1;justify-self:start}
+.shots img{width:62vw;max-width:240px}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.pkgs{grid-template-columns:minmax(0,1fr)}
+.threats{flex-direction:row;flex-wrap:wrap}
+.threats h4{width:100%;margin-left:4px}
+.threats button{min-height:40px;padding:6px 12px;font-size:14.5px;border-color:var(--line)}
+.wire{grid-template-columns:minmax(0,1fr)}
+.log li{padding-left:88px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
+<a class="sr" href="#work">Skip to work</a>
 
-    <!-- Navbar  Section Start -->
-    <header>
-        <a href="#" class="logo">Muhammad <span> Ahmad</span>.</a>
+<header class="bar">
+  <a class="mark" href="#top"><i></i>Muhammad Ahmad</a>
+  <span class="where" id="where">z <b id="whereZ">00</b> · <span id="whereN">Surface</span></span>
+  <div class="r">
+    <button class="xbtn" id="xbtn" aria-pressed="false" title="Reveal the layer underneath every block (X)"><span class="xl">X-ray all</span><span class="sr">X-ray</span><span class="sw"></span></button>
+    <a class="btn sm solid" href="#contact">Contact</a>
+    <button class="btn sm menu" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Sections"></nav>
+<nav aria-label="Depth"><ol class="rail" id="rail"></ol></nav>
+<div class="lens" id="lens" aria-hidden="true"></div>
 
-        <div class="bx bx-menu" id="menu-icon"></div>
+<div class="hero" id="top" data-sec="Surface" data-z="00">
+  <div class="pin">
+    <div class="hwrap">
+      <div class="xr hx">
+        <div class="surf">
+          <p class="kick"><span class="pulse"></span>Mobile engineer · AI features · app security · Koblenz, DE</p>
+          <h1>Muhammad<br><em>Ahmad</em></h1>
+          <p class="role">I build iOS, Android and React Native apps, and <b>the layers you don't see</b>: security, offline data, AI features and release.</p>
+          <ul class="facts">
+            <li><span>Now</span><span>Software Engineer at NETSOL Technologies (native iOS and Android), plus professional React Native work on apps such as Descon Guardian.</span></li>
+            <li><span>Study</span><span>M.Sc. Web and Data Science, University of Koblenz, in progress.</span></li>
+            <li><span>Live</span><span>13 apps I built or worked on are live on the App Store and Google Play, plus open-source mobile security tooling.</span></li>
+          </ul>
+          <div class="cta"><a class="btn solid" href="#work">See the work <span class="ar">→</span></a><a class="btn" href="#contact">Get in touch</a></div>
+        </div>
+        <div class="under" aria-hidden="true"><div class="uin">
+          <p class="kick" style="color:var(--acc)">// beneath the surface</p>
+          <h1 class="ol">Muhammad<br><em>Ahmad</em></h1>
+          <dl class="spec">
+            <dt>role</dt><dd>Software Engineer, NETSOL Technologies</dd>
+            <dt>native</dt><dd>Swift · SwiftUI · UIKit · Kotlin · Jetpack Compose</dd>
+            <dt>cross</dt><dd>React Native · Flutter · TypeScript</dd>
+            <dt>security</dt><dd>SSL pinning · Keychain · biometrics · JWT / Auth0</dd>
+            <dt>data</dt><dd>Realm · SwiftData · Firebase</dd>
+            <dt>release</dt><dd>Fastlane · CI/CD · TestFlight · Google Play</dd>
+            <dt>backend</dt><dd>Go · Django · Node.js</dd>
+            <dt>ai</dt><dd>LLM APIs · on-device OCR · MCP</dd>
+            <dt>studying</dt><dd>M.Sc. Web and Data Science, Uni Koblenz</dd>
+          </dl>
+        </div></div>
+      </div>
+      <div class="hdev">
+        <div class="stage" id="heroStage" role="group" aria-label="Interactive phone. Tap an app. Scroll, or press E, to separate the phone into its architecture layers."></div>
+        <div class="hmeta">
+          <div class="depth"><span>Depth</span><b id="depthOut">0%</b></div>
+          <ul class="legend" id="legend" aria-label="Layers of the phone"></ul>
+          <button class="btn sm" id="heroToggle" type="button">Explode <kbd class="mono" style="opacity:.6">E</kbd></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Scroll to take the phone apart · drag to rotate · tap an app · move your cursor over any text block to x-ray it, or press <kbd>X</kbd></p>
+    <span class="scrollcue" aria-hidden="true"></span>
+  </div>
+</div>
 
-        <ul class="navbar">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#services">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <div class="bx bx-moon" id="darkmode"></div>
+<main>
+<section class="band proof" id="proof" data-sec="Live proof" data-z="−01">
+  <div class="wrap pf">
+    <div>
+      <p class="z">z −01 · Live proof</p>
+      <h2>13 apps you can <em>download today</em></h2>
+      <p class="shp">Apps I built or worked on, live on the App Store and Google Play. Tap an icon to open the real listing.</p>
+      <div class="nums"><div><b>13</b><span>live store apps</span></div><div><b>7</b><span>open-source packages</span></div><div><b>4</b><span>live websites below</span></div></div>
+    </div>
+    <ul class="live" id="live" aria-label="Live apps"></ul>
+  </div>
+</section>
+
+<section class="band" id="services" data-sec="Services" data-z="−02">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −02 · Services</p><h2>What I can <em>build for you</em></h2></div>
+      <p class="shp">For a team hiring an engineer, or a founder with a product to ship. Every card links to work you can check, not to promises.</p>
+    </div>
+    <div class="svc">
+      <article class="sv"><p class="sn">01</p><h3>iOS, Android and React Native apps</h3><p>From the first screen to App Store and Google Play release. Native Swift, SwiftUI and Kotlin when the app needs the platform; React Native and TypeScript when one codebase fits.</p><p class="pf2">Proof: <a href="#td-dg">Descon Guardian</a> · <a href="#td-sam">SAM</a> · <a href="#td-mdealer">mDealer</a> · <a href="#apps">9 own apps</a></p></article>
+      <article class="sv"><p class="sn">02</p><h3>AI features that do real work</h3><p>LLM copilots, voice interaction, OCR and on-device document detection, wired into the workflow your users already have, not bolted on as a chat bubble.</p><p class="pf2">Proof: <a href="#td-dg">AI copilot</a> · <a href="#td-gp">voice coach</a> · <a href="#ai">doc scanner · MCP server</a></p></article>
+      <article class="sv"><p class="sn">03</p><h3>Mobile app security</h3><p>Hardening against the OWASP Mobile Top 10: secure storage, certificate pinning, authentication, root, jailbreak and tamper detection, and secret scanning before release.</p><p class="pf2">Proof: <a href="#lab">open-source security toolkits</a> · <a href="#owasp">OWASP map</a></p></article>
+      <article class="sv"><p class="sn">04</p><h3>Full products and MVPs</h3><p>The app plus everything around it: backend services, an admin panel and the public website, delivered as one system.</p><p class="pf2">Proof: <a href="#td-nx">Noxaro</a> · <a href="#td-tr">Tradr</a> · <a href="#web">websites</a></p></article>
+      <article class="sv"><p class="sn">05</p><h3>Modernising an existing app</h3><p>Architecture upgrades, state-management rewrites and automated release pipelines for apps that have outgrown their first version.</p><p class="pf2">Proof: <a href="#td-sam">SAM: New Architecture, Redux → TanStack Query</a> · <a href="#history">Fastlane CI at NETSOL</a></p></article>
+      <article class="sv eng"><p class="sn">06 · Working together</p><h3>Ways to work with me</h3><ul><li>Full-time engineering role in the EU, my main goal</li><li>Working student or internship while I finish my M.Sc.</li><li>Selected freelance or contract projects: ask about availability</li></ul><a class="btn sm" href="#contact">Start a conversation →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" data-sec="Case studies" data-z="−03">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −03 · Case studies</p><h2>Eight products, <em>taken apart</em></h2></div>
+      <p class="shp">Each case study shows the product, what I did on it, and its architecture underneath: hover a card to x-ray it. Screenshots are the real, published store images. The only exceptions are the two NETSOL apps, whose screens are illustrative reconstructions.</p>
+    </div>
+    <div class="td">
+      <div class="sticky">
+        <div class="stage" id="tdStage" aria-hidden="true"></div>
+        <p class="now">Now inspecting · <b id="tdNow">Descon Guardian</b></p>
+        <div class="tg" role="group" aria-label="Device view"><button id="tgA" aria-pressed="false">Assembled</button><button id="tgE" aria-pressed="true">Exploded</button></div>
+      </div>
+      <div id="arts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="web" data-sec="Web" data-z="−04">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −04 · Web</p><h2>On the <em>big</em> screen</h2></div>
+      <p class="shp">Websites and platforms from my work, captured from the live public sites. Pick one: the screen scrolls through the whole page, and you can scroll it yourself.</p>
+    </div>
+    <div class="webx">
+      <div>
+        <div class="wtabs" id="wtabs" role="tablist" aria-label="Websites"></div>
+        <div class="wcap" id="wcap" role="tabpanel"></div>
+      </div>
+      <div class="lap">
+        <div class="lid"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span id="wurl"></span></div><div class="scrn" id="scrn" tabindex="0" aria-label="Website preview, scrollable"><img id="wimg" alt="" width="1100"></div></div>
+        <div class="base"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="apps" data-sec="Play apps" data-z="−05">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −05 · Independent products</p><h2>Nine apps, <em>live</em> on Google Play</h2></div>
+      <p class="shp">My own products, built solo in React Native with AI-assisted development and published under my developer name, Zentryx. Most are offline-first, need no account and carry no ads. The icons and screenshots below are the real ones from each Google Play listing.</p>
+    </div>
+    <div class="sw2">
+      <ul class="alist" id="alist" role="tablist" aria-label="My Google Play apps"></ul>
+      <div class="apane" id="apane" role="tabpanel"></div>
+    </div>
+    <p class="more" style="margin-top:24px"><a href="https://play.google.com/store/apps/dev?id=7817587279432066849&amp;hl=en_GB" rel="noopener">All Zentryx apps on Google Play →</a></p>
+  </div>
+</section>
+
+<section class="band lab" id="lab" data-sec="Security" data-z="−06">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −06 · Security</p><h2>Security <em>lab</em></h2></div>
+      <p class="shp">Outside client work I build open-source security and document-capture tooling for mobile developers. Pick a threat to see which package addresses it; x-ray a package to see its coverage. Descriptions follow each repository's own documentation.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="threats" id="threats" role="group" aria-label="Filter packages by threat"></div>
+      <div class="pkgs" id="pkgs"></div>
+    </div>
+    <div class="owasp" id="owasp">
+      <h3>Mapped to the OWASP Mobile Top 10 (2024)</h3>
+      <p>Where the risks on OWASP's current list show up in my work and my open-source code.</p>
+      <table class="ow">
+        <thead><tr><th>Risk</th><th>Name</th><th>What I do about it</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>M1</td><td>Improper credential usage</td><td>Credentials in the Keychain or Keystore, never in code; secret scanning before release.</td><td>NETSOL apps · @rn-security/cli</td></tr>
+          <tr><td>M3</td><td>Insecure authentication and authorisation</td><td>Auth0 and JWT sessions, role-based access control and biometric login.</td><td>NETSOL apps · Descon Guardian · SAM</td></tr>
+          <tr><td>M5</td><td>Insecure communication</td><td>SSL pinning and encryption of sensitive data in transit.</td><td>NETSOL apps · NFSSecurity</td></tr>
+          <tr><td>M7</td><td>Insufficient binary protections</td><td>Root and jailbreak, debugger, hooking and integrity checks at runtime.</td><td>react-native-security-toolkit · NFSSecurity · android-security-toolkit</td></tr>
+          <tr><td>M9</td><td>Insecure data storage</td><td>Encrypted on-device storage for sensitive data, offline data kept on the device.</td><td>NETSOL apps · Vaulta · NFSSecurity</td></tr>
+          <tr><td>M10</td><td>Insufficient cryptography</td><td>Encryption, hashing and secure random as reusable, tested modules.</td><td>NFSSecurity · android-security-toolkit</td></tr>
+        </tbody>
+      </table>
+      <p class="reg"><b>On the horizon for apps sold in the EU:</b> the Cyber Resilience Act (vulnerability and incident reporting since 11 September 2026, main obligations from 11 December 2027), the European Accessibility Act (applies to in-scope apps since 28 June 2025) and transparency rules for AI features under the EU AI Act. I don't certify compliance; I build apps that make it easier to reach.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai" data-sec="AI" data-z="−07">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −07 · AI</p><h2>AI, <em>used honestly</em></h2></div>
+      <p class="shp">AI shows up in two places in my work: inside the products, and in how I build them. Here is exactly where, and what stays my responsibility.</p>
+    </div>
+    <div class="aig">
+      <div>
+        <h3 class="aih">In the products</h3>
+        <ul class="aic">
+          <li><b>Descon Guardian</b><span>An AI copilot backed by LLM APIs that helps field workers turn photos and voice notes into safety reports.</span><a href="#td-dg">Case study →</a></li>
+          <li><b>GoPractice</b><span>A music coach you can talk to, with voice interaction backed by OpenAI APIs.</span><a href="#td-gp">Case study →</a></li>
+          <li><b>react-native-doc-scanner</b><span>Document detection with ONNX Runtime and PaddleOCR field extraction, running on the device.</span><a href="https://github.com/programmer443/react-native-doc-scanner" rel="noopener">GitHub ↗</a></li>
+          <li><b>@rn-security/mcp</b><span>An MCP server that hands security findings to the AI model a developer already uses, without uploading source code.</span><a href="https://www.npmjs.com/package/@rn-security/cli" rel="noopener">npm ↗</a></li>
+          <li><b>Foliox and Vaulta</b><span>On-device OCR, so scanned documents are searchable offline.</span><a href="#apps">Apps →</a></li>
         </ul>
-    </header>
-    <!-- Navbar Section End -->
-
-    <!-- Home Section Start -->
-    <section class="home" id="home">
-        <div class="social">
-            <a href="https://github.com/programmer443" target="_blank"><i class='bx bxl-github'></i></a>
-            <a href="https://medium.com/@muhammadahmaddeveloper" target="_blank"><i class='bx bxl-medium'></i></a>
-            <a href="https://www.linkedin.com/in/muhammadahmaddeveloper/" target="_blank"><i
-                    class='bx bxl-linkedin'></i></a>
+      </div>
+      <div>
+        <h3 class="aih">In how I build</h3>
+        <div class="xr aiw card-x">
+          <div class="surf">
+            <p class="aiq">AI drafts. <em>I own what ships.</em></p>
+            <p>I use AI coding assistants every day to scaffold, explore unfamiliar APIs and draft tests. Noxaro, Tradr and my nine Zentryx apps were built this way, and I say so on each of them. Hover to see who is responsible for what.</p>
+            <p class="src2">Stack Overflow's 2025 Developer Survey: 84% of developers use or plan to use AI tools, and 46% distrust the accuracy of the output. That gap is why the review is my job. <a href="https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here" rel="noopener">Source ↗</a></p>
+          </div>
+          <div class="under" aria-hidden="true"><div class="surf">
+            <p class="uh">// responsibility matrix</p>
+            <dl class="spec">
+              <dt>requirements</dt><dd>me, with you</dd>
+              <dt>architecture</dt><dd>me</dd>
+              <dt>first drafts</dt><dd>AI assistant + me</dd>
+              <dt>code review</dt><dd>me, every change</dd>
+              <dt>testing</dt><dd>me: unit tests, real devices</dd>
+              <dt>security pass</dt><dd>me: OWASP Mobile Top 10</dd>
+              <dt>release</dt><dd>me: Fastlane, CI, store review</dd>
+              <dt>accountability</dt><dd>me</dd>
+            </dl>
+          </div></div>
         </div>
-        <div class="home-img">
-            <img src="/main.png" alt="">
-        </div>
-        <div class="home-text">
-            <span>Hello, I'm</span>
-            <h1>Muhammad Ahmad</h1>
-            <h2>Mobile Developer</h2>
-            <p>I am a passionate Mobile Developer with expertise in both native and hybrid applications. My work spans
-                across iOS development with Swift and SwiftUI, as well as cross-platform solutions using React Native.
-            </p>
-            <a href="https://drive.google.com/file/d/1ssF4M9DoMrMFPPgZDaweLEucVjztML4l/view?usp=sharing"
-                class="btn">Download CV</a>
-        </div>
-    </section>
-    <!-- Home Section End -->
-
-    <!-- About Section Start -->
-    <section class="about" id="about">
-        <div class="heading">
-            <h2>About Me</h2>
-            <span>Introduction</span>
-        </div>
-
-        <div class="about-container">
-            <div class="about-img">
-                <img src="/main.png" alt="">
-            </div>
-            <div class="about-text">
-                <p>I graduated as a Computer Engineer from the National University of Science & Technology, Islamabad,
-                    and currently, I'm working at Netsol Technology as an iOS Developer. I have developed and maintained
-                    iOS applications using Swift, Xcode, SwiftUI, and Cocoa Touch. I also have a keen interest in Full
-                    Stack Development and have experience in this domain.</p>
-                <div class="information">
-                    <div class="info-box">
-                        <i class='bx bxs-user'></i>
-                        <span>Muhammad Ahmad</span>
-                    </div>
-
-                    <div class="info-box">
-                        <i class='bx bxs-phone'></i>
-                        <span>+92 3704458098</span>
-                    </div>
-
-                    <div class="info-box">
-                        <i class='bx bxs-envelope'></i>
-                        <span>i.muhammad.ahmad443@gmail.com</span>
-                    </div>
-                </div>
-                <a href="https://drive.google.com/file/d/1ssF4M9DoMrMFPPgZDaweLEucVjztML4l/view?usp=sharing"
-                    class="btn">Download CV</a>
-            </div>
-        </div>
-    </section>
-    <!-- About Section End -->
-
-    <!-- Skills Section Start -->
-    <section class="skills" id="skills">
-        <div class="heading">
-            <h2>Skills</h2>
-            <span>My Skills</span>
-        </div>
-
-        <div class="skills-container">
-            <div class="bars">
-
-                <div class="bars-box">
-                    <h3>SwiftUI</h3>
-                    <span>90%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar html-bar"></div>
-                </div>
-
-                <div class="bars-box">
-                    <h3>Swift</h3>
-                    <span>80%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar css-bar"></div>
-                </div>
-
-                <div class="bars-box">
-                    <h3>UIKit</h3>
-                    <span>63%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar js-bar"></div>
-                </div>
-                <div class="bars-box">
-                    <h3>REST APIs</h3>
-                    <span>80%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar css-bar"></div>
-                </div>
-                <div class="bars-box">
-                    <h3>GitHub & Git</h3>
-                    <span>80%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar css-bar"></div>
-                </div>
-
-                <div class="bars-box">
-                    <h3>React</h3>
-                    <span>84%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar react-bar"></div>
-                </div>
-                <div class="bars-box">
-                    <h3>Javascript</h3>
-                    <span>63%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar js-bar"></div>
-                </div>
-                <div class="bars-box">
-                    <h3>HTML&CSS</h3>
-                    <span>80%</span>
-                    <div class="light-bar"></div>
-                    <div class="percent-bar css-bar"></div>
-                </div>
-            </div>
-            <div class="skills-img">
-                <img src="/main.png" alt="Skill">
-            </div>
-        </div>
-    </section>
-    <!-- Skills Section End -->
-
-    <!-- Experience Section Start -->
-    <section class="services" id="services">
-        <div class="heading">
-            <h2>Experience</h2>
-            <span>My Experience</span>
-        </div>
-        <div class="services-content">
-
-            <div class="services-box experience">
-                <i class='bx bx-code-alt'></i>
-                <h3>Software Engineer</h3>
-                <span>Netsol Technology</span><br><span>Jul. 2022 - Present</span><br>
-                <p>Developed and maintained Mobile applications, focusing on user experience and performance. Worked
-                    with Swift, SwiftUI, Java and third-party APIs to create robust and scalable applications.</p>
-                <a href="#">Learn More</a>
-            </div>
-
-            <div class="services-box">
-                <i class='bx bx-code-alt'></i>
-                <h3>Full Stack Developer</h3>
-                <span>Natural Fare, Freelance</span><br><span>Nov. 2021 - Jun. 2022</span><br>
-                <p>Worked on both frontend and backend development for web and mobile applications. Used React for
-                    frontend and Node.js for backend, integrating RESTful APIs and ensuring seamless user experiences.
-                </p>
-                <a href="#">Learn More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bx-award'></i>
-                <h3>Backend Django</h3>
-                <span>Netpower AS, Freelance</span><br><span>Mar. 2021 - Jun. 2021</span><br>
-                <p>Contributed to backend development using Django, focusing on API development and database management
-                    to support scalable and efficient web applications.</p>
-                <a href="#">Learn More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bx-award'></i>
-                <h3>Wordpress Developer</h3>
-                <span>Elines LLC, Freelance</span><br><span>Dec. 2020 - Mar. 2021</span><br>
-                <a href="https://elinesllc.com/">Live Link</a>
-            </div>
-
-        </div>
-    </section>
-    <!-- Experience Section End -->
-
-    <!-- Education Section Start -->
-    <section class="education" id="education">
-        <div class="heading">
-            <h2>Education</h2>
-            <span>My Education</span>
-        </div>
-        <div class="services-content">
-            <div class="services-box education">
-                <i class='bx bx-code'></i>
-                <h3>Bachelor Science (BS)</h3>
-                <span>Computer Engineering</span><br>
-
-                <span>National University of Science & Technology, Islamabad</span><br>
-                <span>Year: 2018-2022</span><br>
-                <span>CGPA: 3.25</span><br>
-                <a href="#contact">Learn More</a>
-            </div>
-            <div class="services-box education">
-                <i class='bx bx-math'></i>
-                <h3>Faculty of Science (FSc)</h3>
-                <span>Pre-Engineering</span><br>
-                <span>Punjab College Of Science,<br> Gujranwala</span><br>
-                <span>Year: 2016-2018</span><br>
-                <span>Percent: 87%</span><br>
-                <a href="#contact">Learn More</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section Start -->
-    <section class="education" id="education">
-        <div class="heading">
-            <h2>Projects</h2>
-            <span>Showcase of My Work</span>
-        </div>
-
-        <!-- Swiper -->
-        <div class="swiper-container">
-            <div class="swiper-wrapper">
-                <!-- Project Card 1 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://drive.google.com/file/d/1Qjkye6FKICzkFWnoZiWfJH4YCXBh9XP1/view?usp=drive_link"
-                            target="_blank">
-                            <img src="https://i.postimg.cc/65yzRxRt/viewconnect.png" alt="ViewConnect App"
-                                class="project-image">
-                        </a>
-                    </div>
-                    <h3>ViewConnect</h3><br>
-                    <p>A cutting-edge iOS flight tracking app built with SwiftUI, leveraging ARKit, Mapbox, and 3D
-                        models
-                        for real-time, immersive flight tracking experiences.</p>
-                </div>
-
-                <!-- Project Card 2 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://example.com/mpost-video.mp4" target="_blank">
-                            <img src="https://i.postimg.cc/mkxX2dX7/mPos.png" alt="mPOS App" class="project-image">
-                        </a>
-                    </div>
-                    <h3>mPOS</h3><br>
-                    <p>An advanced point-of-sale finance application for iOS, crafted using UIKit and Storyboard,
-                        offering a
-                        seamless and intuitive user experience.</p>
-                </div>
-
-                <!-- Project Card 3 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://example.com/mdaas-video.mp4" target="_blank">
-                            <img src="https://i.postimg.cc/J0JFNwDT/mDaas.png" alt="mDAAS App" class="project-image">
-                        </a>
-                    </div>
-                    <h3>mDAAS</h3><br>
-                    <p>An innovative finance point-of-sale app for Android, using Java and SignalR for real-time
-                        notifications, Google ML Kit for text recognition, and robust file handling capabilities.</p>
-                </div>
-
-                <!-- Project Card 4 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://play.google.com/store/apps/details?id=com.nfs.digital.and.kpk&hl=en"
-                            target="_blank">
-                            <img src="https://play-lh.googleusercontent.com/3TaGfP5VsDBW-6U2-HxQHcaQZfnY4Vvc20UKFFRPWJ4Nee0PyMA0HvGhK6HSDP5Cy4Uh"
-                                alt="KP Digital Workspace App" class="project-image">
-                        </a>
-                    </div>
-                    <h3>KP Digital Workspace</h3><br>
-                    <p>A comprehensive government application for the KPK assembly, built with SwiftUI. Features include
-                        encrypted communication, SignalR integration, and advanced file handling.</p>
-                </div>
-
-                <!-- Project Card 5 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://drive.google.com/file/d/1oqYB6zij_T7EcLGjoq4FAvtxyWQJj5N-/view?usp=drive_link"
-                            target="_blank">
-                            <img src="https://upamaterials.com/wp-content/uploads/2023/10/AdjusterPortal.png"
-                                alt="iClaim App" class="project-image">
-                        </a>
-                    </div>
-                    <h3>iClaim</h3><br>
-                    <p>A powerful claim management application built with Flutter, utilizing GetX for state management,
-                        Firebase for backend services, and supporting features like real-time notifications, image
-                        upload,
-                        and secure user authentication.</p>
-                </div>
-
-                <!-- Project Card 6 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://drive.google.com/file/d/15x--1GM_mo_G78N2xJFSNhmLCcWuvvSf/view?usp=drive_link"
-                            target="_blank">
-                            <img src="https://i.postimg.cc/MTHf4qzG/eshpy.jpg" alt="eshpy App" class="project-image">
-                        </a>
-                    </div>
-                    <h3>eshpy</h3><br>
-                    <p>A React Native-based shopping application, designed with an emphasis on simplicity and ease of
-                        use,
-                        offering a seamless user experience across platforms.</p>
-
-                </div>
-
-                <!-- Project Card 7 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://es-gt.wordpress.org/plugins/bazoom-article-publisher/" target="_blank">
-                            <img src="https://bazoom.com/wp-content/uploads/2024/06/marketplace-3.webp"
-                                alt="Article Publisher Plugin" class="project-image">
-                        </a>
-                    </div>
-                    <h3>Article Publisher</h3><br>
-                    <p>A powerful WordPress plugin designed to streamline the process of publishing articles, enhancing
-                        SEO
-                        and web rankings for content creators and marketers.</p>
-                </div>
-
-                <!-- Project Card 8 -->
-                <div class="services-box swiper-slide">
-                    <div class="media-container">
-                        <a href="https://streamingly.net/" target="_blank">
-                            <img src="https://i.postimg.cc/43Dn8t2W/streamingly.png" alt="Streamingly Platform"
-                                class="project-image">
-                        </a>
-                    </div>
-                    <h3>Streamingly</h3><br>
-                    <p>A dynamic startup venture offering a robust video streaming platform, built with the latest web
-                        technologies to deliver high-quality, on-demand content.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section End -->
-
-    <!-- Contact Section Start -->
-    <section class="contact" id="contact">
-        <div class="heading">
-            <h2>Contact</h2>
-            <span>Connect me</span>
-        </div>
-        <div class="contact-form">
-            <form action="mailto:i.muhammad.ahmad443@gmail.com" name="contact" method="POST" data-netlify="true"
-                enctype="text/plain">
-                <input type="hidden" name="form-name" value="contact">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" cols="30" rows="10" placeholder="Write Message Here..." required></textarea>
-                <input type="submit" value="Send Message" class="contact-button">
-            </form>
-        </div>
-    </section>
-
-
-    <!-- Contact Section End -->
-
-    <div class="footer">
-        <h2>Follow Me</h2>
-        <div class="footer-social">
-            <a href="https://github.com/programmer443" target="_blank"><i class='bx bxl-github'></i></a>
-            <a href="https://medium.com/@muhammadahmaddeveloper" target="_blank"><i class='bx bxl-medium'></i></a>
-            <a href="https://www.linkedin.com/in/muhammadahmaddeveloper/" target="_blank"><i
-                    class='bx bxl-linkedin'></i></a>
-        </div>
-
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="copyright">
-        &#169; MAM| All Right Reserved.</p>
+<section class="band" id="how" data-sec="How I work" data-z="−08">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −08 · Process</p><h2>How I <em>work</em></h2></div>
+      <p class="shp">The questions people ask before they hire an engineer: will it ship, will I hear from you, and who owns it afterwards. This is how I answer them.</p>
     </div>
-    <!-- Javascript -->
-    <script src="script.js"></script>
+    <ol class="steps">
+      <li><h3>Understand</h3><p>Users, constraints, risks and what "done" means. I ask the awkward questions early, while they are cheap.</p></li>
+      <li><h3>Plan the architecture</h3><p>A written plan for stack, data flow, offline behaviour, security and release, with trade-offs explained in plain language.</p></li>
+      <li><h3>Build in small slices</h3><p>Regular builds on TestFlight or Play internal testing, so you tap the real app instead of reading status reports.</p></li>
+      <li><h3>Harden</h3><p>Tests, a security pass against the OWASP Mobile Top 10, and checks for performance and accessibility on real devices.</p></li>
+      <li><h3>Release</h3><p>Fastlane and CI pipelines, App Store and Google Play submission, and handling store review.</p></li>
+      <li><h3>Hand over</h3><p>Your repositories, your store accounts, documentation and a clean handover. No lock-in.</p></li>
+    </ol>
+    <div class="faq">
+      <h3>Questions</h3>
+      <div>
+        <details><summary>Are you looking for a full-time role?</summary><p>Yes, that's my main goal: a full-time software engineering role in the EU. While I finish my M.Sc. in Koblenz I'm also open to working-student and internship roles in mobile, web or platform engineering.</p></details>
+        <details><summary>Do you take freelance or contract projects?</summary><p>Selectively. Tell me about the product, the timeline and the team, and I'll tell you honestly whether I'm the right fit and when I'm available.</p></details>
+        <details><summary>Where are you, and which languages do you work in?</summary><p>I'm based in Koblenz, Germany (CET) and open to remote, hybrid or on-site work. I work in English; my German is at beginner level (A1.2) and improving.</p></details>
+        <details><summary>Who owns the code?</summary><p>You do. Code lives in your repositories and apps are published under your developer accounts, with documentation so another engineer can take over.</p></details>
+        <details><summary>How do you use AI, and is that safe for my code?</summary><p>AI assistants help me draft; I review, test and take responsibility for everything that ships. If your project has rules about AI tools or confidential code, I follow them. More in <a href="#ai">AI, used honestly</a>.</p></details>
+        <details><summary>Can you sign an NDA?</summary><p>Yes. I also never publish employer or client code, data or screens without permission, which is why two case studies on this page use illustrative screens.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" data-sec="Index" data-z="−09">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="z">z −09 · Index</p><h2>Everything <em>else</em></h2></div>
+      <p class="shp">Professional apps, client and freelance work, independent apps, academic projects and experiments. Every row says what kind of work it was.</p>
+    </div>
+    <div class="flt" id="flt" role="group" aria-label="Filter projects"></div>
+    <ol class="ix" id="ix"></ol>
+    <p class="small-repos">Smaller repositories on <a href="https://github.com/programmer443" rel="noopener">GitHub</a>: SwiftUI practice apps <a href="https://github.com/programmer443/Benzer" rel="noopener">Benzer</a>, <a href="https://github.com/programmer443/Fruto" rel="noopener">Fruto</a>, <a href="https://github.com/programmer443/Zoomer" rel="noopener">Zoomer</a>, <a href="https://github.com/programmer443/Kzoo" rel="noopener">Kzoo</a> and <a href="https://github.com/programmer443/traffic-light" rel="noopener">traffic-light</a>, the React <a href="https://github.com/programmer443/react_app" rel="noopener">Robot Finder</a>, and <a href="https://github.com/programmer443/python_scripts" rel="noopener">Python scripts</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="history" data-sec="Commit log" data-z="−10">
+  <div class="wrap">
+    <div class="hist">
+      <div>
+        <p class="z">z −10 · History</p>
+        <h2>Commit <em>log</em></h2>
+        <p class="shp" style="margin-top:22px;color:var(--mut)">A career as a git history, newest first. Three branches run in parallel: work, independent builds and study.</p>
+        <div class="lanes"><span style="--c:var(--acc)"><i></i>work</span><span style="--c:var(--blue)"><i></i>builds</span><span style="--c:var(--orange)"><i></i>study</span></div>
+      </div>
+      <ol class="log" id="log"></ol>
+    </div>
+    <div class="princ">
+      <div><p class="pn">01 / principle</p><h3>Security ships in version one</h3><p>At NETSOL I implement SSL pinning, Keychain storage, biometric authentication, JWT and Auth0 sessions, and encryption of sensitive data in transit and at rest as part of the feature, not after it.</p></div>
+      <div><p class="pn">02 / principle</p><h3>Release is part of the build</h3><p>Fastlane and CI/CD pipelines for TestFlight, App Store and Google Play. XCTest unit tests and pull-request reviews to keep regressions out.</p></div>
+      <div><p class="pn">03 / principle</p><h3>Native first, cross-platform where it fits</h3><p>Swift, SwiftUI and UIKit, then Kotlin and Jetpack Compose at work. React Native in nine shipped Play Store apps of my own, plus React Native, Flutter and TypeScript in my open-source tooling.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" data-sec="Contact" data-z="−11">
+  <div class="wrap">
+    <div class="xr cx">
+      <div class="surf">
+        <p class="z">z −11 · Contact</p>
+        <h2>Let's <em>talk.</em></h2>
+        <p class="lede">I'm looking for a full-time software engineering role in the EU. While I complete my M.Sc., I'm also open to working-student and internship roles in mobile, web or platform engineering.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/muhammadahmaddeveloper/" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/programmer443" rel="noopener">GitHub ↗</a>
+          <a href="https://www.npmjs.com/~programmer443" rel="noopener">npm ↗</a>
+          <a href="https://muhammadahmaddeveloper.medium.com" rel="noopener">Medium ↗</a>
+        </div>
+      </div>
+      <div class="under" aria-hidden="true"><div class="uin">
+        <p class="z">// how this button works</p>
+        <h2 class="ol">Let's <em>talk.</em></h2>
+        <dl class="spec" style="margin-top:26px">
+          <dt>action</dt><dd>mailto: link, no form backend</dd>
+          <dt>subject</dt><dd id="uSubject">Full-time role for Muhammad Ahmad</dd>
+          <dt>trackers</dt><dd>none</dd>
+          <dt>build</dt><dd>one static HTML file, no framework</dd>
+        </dl>
+      </div></div>
+    </div>
+    <form class="form" id="form">
+      <fieldset>
+        <legend>What are you hiring for?</legend>
+        <div class="opts" id="opts">
+          <label><input type="radio" name="kind" value="Full-time role" checked><span>Full-time role</span></label>
+          <label><input type="radio" name="kind" value="Working student role"><span>Working student</span></label>
+          <label><input type="radio" name="kind" value="Internship"><span>Internship</span></label>
+          <label><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <div class="mail"><span id="addr">i.muhammad.ahmad443@gmail.com</span><button type="button" id="copy">Copy</button></div>
+      <a class="btn go" id="mailto" href="mailto:i.muhammad.ahmad443@gmail.com">Write an email <span class="ar">→</span></a>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Muhammad Ahmad</span><span>One static HTML file · no trackers · store screenshots and site captures are the real published ones; mDealer and KP screens are illustrative</span></div></footer>
+
+<script>
+{
+const G={
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  db:'<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  net:'<circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7 11l10-5M7 13l10 5"/>',
+  flow:'<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/>',
+  ship:'<path d="M12 3c3 2 5 5.5 5 10l-2.5 3h-5L7 13c0-4.5 2-8 5-10z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 19l-1 2.5M14.5 19l1 2.5"/>',
+  cam:'<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 10h8M8 13h6"/>',
+  coin:'<circle cx="9" cy="9" r="5"/><path d="M14.5 6.5a5 5 0 1 1-5 9"/>',
+  sig:'<path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0"/><circle cx="12" cy="18" r="1.4"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  srv:'<rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+  wave:'<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/>',
+  car:'<path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="16" r="1.6"/><circle cx="16.5" cy="16" r="1.6"/>',
+  plane:'<path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z"/>',
+  note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  house:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>',
+  abc:'<path d="M4 19V8a4 4 0 0 1 8 0v11M4 13h8M15 5h3a2.5 2.5 0 0 1 0 5h-3zM15 10h3.5a3 3 0 0 1 0 6H15z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/>',
+  play:'<path d="M5 3l14 9-14 9z"/>',
+  branch:'<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 4-5 4-10.5 7.6"/>'
+};
+const svg=(k,cls='')=>`<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${G[k]||G.flow}</svg>`;
+
+/* Play apps */
+const PLAY=[
+  ['Foliox','PDF editor and scanner','com.foliox.app','doc','#e5484d','Read, edit, sign and scan PDFs, run on-device OCR and convert to Word, Excel and images, all offline.'],
+  ['Vaulta','Secure document vault','com.zentryx.vault','lock','#1f45ff','Scans IDs and papers into an encrypted on-device vault behind a biometric lock, with OCR search and expiry tracking.'],
+  ['Deen 24','Muslim prayer companion','com.zentryx.deencompanion','moon','#0e7a5a','Prayer times, Athan alerts, Qibla, a halal scanner, Islamic Q&A, Hajj and Umrah guides. Offline-first, in 14 languages.'],
+  ['KametiBook','Committee and BC organiser','com.kametibook','users','#7a3cff','Runs a kameti or BC offline: members, instalments, a fair lucky draw and a clean record of every cycle.'],
+  ['RentBook','Rent ledger for landlords','com.zentryx.rentbook','house','#f08c00','Properties, units and tenants, monthly rent and payments, with PDF receipts sent on WhatsApp. No login.'],
+  ['SolarForge','PV installer toolkit','com.zentryx.solarforged','sun','#e8a400','Field sensors, sizing, electrical and financial calculators and client project files for solar installers, offline.'],
+  ['RideSync','Mileage, fuel and EV tracker','com.ridesync.tracker','bolt','#0a8fd6','Logs trips, fuel-ups and EV charging sessions to show the real cost per kilometre of any vehicle.'],
+  ['Hydration Reminder','Water intake tracker','com.zentryx.hydration','drop','#12a4c8','A daily water goal, one-tap logging, smart reminders, streaks and badges. Fully offline, no sign-up.'],
+  ['QaidaKids','Arabic for kids','com.zentryx.qaidakids','abc','#ff5a36','Teaches the Noorani Qaida to children aged 3 to 8 through tapping, tracing and games.']
+];
+const AP='assets/apps/';
+const APPS={
+  home:{name:'Overview',layers:[
+    ['Platform','iOS · Android · Web','phone'],['AI','LLM APIs · on-device OCR · MCP','spark'],['Backend','Go · Django · Node.js · Firebase','srv'],['Release','Fastlane · CI/CD · TestFlight','ship'],['Persistence','Realm · SwiftData · Keychain','db'],['Security','Biometrics · SSL pinning · JWT','lock'],['Network','REST · URLSession · SignalR','net'],['State','MVVM · Combine · async/await','flow'],['Interface','SwiftUI · UIKit · Compose · React Native','']]},
+  dg:{name:'Descon Guardian',icon:AP+'ios.descon-icon.jpg',bg:'#f3f5fa',store:'App Store · Google Play',layers:[
+    ['Platform','iOS · Android · React Native','phone'],['Backend','Real-time sync','srv'],['Offline','Offline handling · media uploads','db'],['AI','LLM-backed report copilot','spark'],['Security','Auth0 · role-based access','lock'],['State','Zustand · RTK Query','flow'],['Interface','TypeScript · multi-language · RTL','']]},
+  sam:{name:'SAM Onboarding',icon:AP+'ios.sam-icon.jpg',bg:'#eaf7f1',store:'App Store · Google Play',layers:[
+    ['Platform','iOS · Android · React Native','phone'],['Storage','MMKV','db'],['Security','Auth0 · biometric login','lock'],['Push','Firebase · OneSignal','sig'],['Data','TanStack Query','flow'],['Interface','New Architecture · Tamagui','']]},
+  mdealer:{name:'mDealer',layers:[
+    ['Platform','Native iOS · Swift','phone'],['Network','REST API integration','net'],['Capture','Camera · OCR document capture','cam'],['Domain','Finance · settlement · portfolio','coin'],['State','MVVM','flow'],['Interface','UIKit','']]},
+  kp:{name:'KP Digital Workspace',layers:[
+    ['Platform','Native iOS','phone'],['Persistence','Realm offline persistence','db'],['Security','Biometric login','lock'],['Network','Real-time request status','net'],['State','MVVM','flow'],['Interface','SwiftUI · forms · approvals','']]},
+  nx:{name:'Noxaro',icon:AP+'noxaro-logo.svg',bg:'#0b0e1a',fg:'#eef1ff',store:'noxaro.app',layers:[
+    ['Platform','iOS · Android · Web','phone'],['Backend','Go services','srv'],['Admin','Admin panel · Next.js','web'],['Web','Public site · Next.js · TypeScript','globe'],['Interface','Two native mobile apps','']]},
+  tr:{name:'Tradr',icon:AP+'tradr-icon.png',bg:'#fff4ee',store:'tradr.com.au · pre-launch',layers:[
+    ['Platform','Responsive web','phone'],['Backend','APIs and data layer','srv'],['Flows','Discovery · quotes · projects','flow'],['Interface','Next.js · React','']]},
+  vc:{name:'ViewConnect',icon:AP+'ios.viewconnect-icon.jpg',bg:'#071226',fg:'#e8f0ff',store:'App Store',layers:[
+    ['Platform','iPhone and iPad','phone'],['Data','Live flight tracking','sig'],['Map','Mapbox interactive map','pin'],['3D','ARKit · 3D aircraft models','cube'],['Interface','SwiftUI, built from Figma','']]},
+  gp:{name:'GoPractice',icon:AP+'ios.gopractice-icon.jpg',bg:'#fff7f2',store:'App Store',layers:[
+    ['Platform','iOS · App Store','phone'],['Commerce','In-app purchases · credits','card'],['Backend','Firebase','srv'],['AI','OpenAI APIs · voice interaction','spark'],['Audio','AVFoundation · background audio','wave'],['Interface','SwiftUI','']]}
+};
+
+const sh=(k,n)=>Array.from({length:n},(_,i)=>`${AP}${k}-${i+1}.jpg`);
+const AS='https://apps.apple.com/app/id',GP='https://play.google.com/store/apps/details?id=';
+const ART=[
+  {id:'dg',title:'Descon Guardian',chips:['Professional project','Industrial safety','React Native','AI copilot'],
+   lead:'An enterprise safety app for industrial sites. Frontline workers and HSE teams report hazards, near misses and incidents from the field, with photos, voice notes and an AI copilot.',
+   role:'I am building the app in React Native and TypeScript.',
+   pts:['Observation, near-miss and incident reporting with real-time backend sync','Authentication with Auth0 and role-based access control','State and API caching with Zustand and RTK Query','An AI copilot backed by LLM APIs that speeds up report writing','Offline handling, media attachments and file uploads','Multi-language localisation: English, Arabic, Urdu and Hindi, with right-to-left layouts'],
+   shots:sh('ios.descon',5),links:[['App Store',AS+'6764770373'],['Google Play',GP+'com.guardian.descon']]},
+  {id:'sam',title:'SAM Onboarding',chips:['Client project','Part-time','Driver onboarding','React Native'],
+   lead:'A self-onboarding app for drivers and contractors: identity and right-to-work documents, contracts, and bank and tax details, reviewed and approved by the contractor in the app.',
+   role:'I rebuilt the mobile app in React Native, as part-time evening work.',
+   pts:['Rebuilt on the React Native New Architecture','Migrated a legacy Redux codebase to TanStack Query, with MMKV storage','Design-system screens and reusable components with Tamagui','Biometric login and Auth0','Push notifications with Firebase and OneSignal'],
+   shots:sh('ios.sam',5),links:[['App Store',AS+'6496970947'],['Google Play',GP+'com.samonboard']]},
+  {id:'mdealer',title:'mDealer',chips:['Employer project','NETSOL Technologies','Fintech','iOS'],
+   lead:'A wholesale-funding app for car dealers: request finance, settle loans and keep an eye on the funded portfolio from a phone.',
+   role:'I built the iOS app. The product is also available on Android.',
+   pts:['Finance requests from the dealer side, with status for each request','Loan settlement flow','Portfolio overview of funded units','OCR-based document capture from the camera','Built in UIKit with an MVVM architecture'],
+   more:'Employer work: the phone screens are illustrative reconstructions with sample data.'},
+  {id:'kp',title:'KP Digital Workspace',chips:['Employer project','NETSOL Technologies','Government','iOS'],
+   lead:'A SwiftUI document-workflow and approval app for government officials, replacing paper forms with tracked digital requests.',
+   role:'iOS engineering on the app across workflow, security and offline support.',
+   pts:['Digital forms and approval flows','Request tracking with real-time status','Statistics views','Biometric login','Offline persistence with Realm, so work continues without a connection','Localisation, Fastlane CI, unit tests and SSL pinning'],
+   more:'Employer work: the phone screens are illustrative reconstructions with sample data.'},
+  {id:'nx',title:'Noxaro',chips:['Product build','VPN and privacy','iOS · Android · Web','AI-assisted'],
+   lead:'A VPN product delivered as a whole system: two native mobile apps, a Go backend, an admin panel and a public website.',
+   role:'I built the full system, both apps, the backend, the admin panel and the website, using AI-assisted development.',
+   pts:['Two native mobile apps, iOS and Android','Backend services written in Go','Admin panel for operations, built with Next.js','Public website in Next.js, React and TypeScript, on Vercel'],
+   links:[['noxaro.app','https://noxaro.app/'],['See the website ↓','#web',1]]},
+  {id:'vc',title:'ViewConnect',chips:['Part-time role','Travel','iPhone and iPad','App Store'],
+   lead:'A 3D flight-tracking and travel app: live flights and 3D aircraft models on an interactive map.',
+   role:'I built the MVP for iPhone and iPad, from Figma designs to App Store release.',
+   pts:['Live flight tracking on an interactive Mapbox map','3D aircraft models with ARKit','Universal layout for iPhone and iPad'],
+   shots:sh('ios.viewconnect',5),links:[['App Store','https://apps.apple.com/us/app/viewconnect-sky-tourist/id6479976322'],['mapbox_model_example','https://github.com/programmer443/mapbox_model_example']]},
+  {id:'gp',title:'GoPractice',chips:['Client project','Music learning','iOS','App Store'],
+   lead:'A music-practice app with a coach you can talk to, built around a background audio engine.',
+   role:'Client project, published on the App Store.',
+   pts:['Background audio engine with AVFoundation','Voice interaction backed by OpenAI APIs','Firebase backend','In-app purchases and a credit-based payment system'],
+   shots:sh('ios.gopractice',5),links:[['App Store','https://apps.apple.com/us/app/go-practice-music/id6748659586']]},
+  {id:'tr',title:'Tradr',chips:['Product build','Marketplace','Web','Pre-launch'],
+   lead:'A marketplace for Australia that connects homeowners and builders with local tradespeople through video portfolios.',
+   role:'I built the web app and its backend with Next.js, using AI-assisted development. The public site is currently a pre-launch waitlist.',
+   pts:['Next.js and React web app','Backend and data layer','Product flows around tradie discovery, quotes and project tracking'],
+   links:[['tradr.com.au','https://tradr.com.au/'],['See the website ↓','#web',1]]}
+];
+
+const PK=[
+  {n:'react-native-security-toolkit',p:'TypeScript · Android and iOS',t:['root','debug','hook','integ','bio','net','audit'],
+   d:'Runtime root and jailbreak, debugger, hooking and integrity checks, plus a static auditor with OWASP MASVS and CWE mappings and SARIF output.',gh:'react-native-security-toolkit',npm:'react-native-security-toolkit'},
+  {n:'@rn-security/cli, auditor, mcp',p:'TypeScript · developer and CI tooling',t:['secret','audit'],
+   d:'The toolkit’s companion packages: a CLI for static audits and secret scanning, the rule engine behind it, and an MCP server that hands findings to the AI model you already use without uploading source.',npm:'@rn-security/cli'},
+  {n:'NFSSecurity',p:'Swift · iOS and macOS',t:['root','integ','store','bio','net'],
+   d:'A modular Swift security framework: encryption, hashing, biometrics, Keychain, jailbreak detection, integrity, network and secure random.',gh:'NFSSecurity'},
+  {n:'android-security-toolkit',p:'Kotlin · Android',t:['integ','store','bio'],
+   d:'A modular Android security library for biometrics, encryption and integrity, with a Jetpack Compose demo app.',gh:'android-security-toolkit'},
+  {n:'react-native-doc-scanner',p:'TypeScript · React Native',t:['ocr'],
+   d:'Real-time document scanner: VisionCamera with ONNX Runtime document detection, OpenCV quality checks and PaddleOCR field extraction for passports, licences and ID cards.',gh:'react-native-doc-scanner',npm:'react-native-doc-scanner'},
+  {n:'react-native-kyc-sdk',p:'TypeScript · React Native',t:['ocr'],
+   d:'Identity-verification SDK: document scanning, OCR, face verification, liveness detection, auto-capture and MRZ and barcode recognition.',gh:'react-native-kyc-sdk'},
+  {n:'ocr_scanner',p:'Dart · Flutter',t:['ocr'],
+   d:'Flutter module for real-time number plate, VIN, document and custom text recognition with Google ML Kit. Written up on Medium.',gh:'ocr_scanner',med:1}
+];
+const TH=[['Device threats',[['root','Rooted or jailbroken device'],['debug','Debugger attached'],['hook','Hooking and instrumentation'],['integ','Tampered app binary']]],
+  ['Data and transport',[['store','Secrets stored on the device'],['net','Untrusted network'],['bio','Sensitive action without user presence']]],
+  ['Before release',[['secret','Secrets committed to source'],['audit','Insecure code patterns']]],
+  ['Capture and identity',[['ocr','Document capture and OCR']]]];
+const THL=Object.fromEntries(TH.flatMap(([,i])=>i));
+
+/* lane: 0 work, 1 builds, 2 study */
+const LOG=[
+  ['v7',2,'study/msc','Studying for an M.Sc. in Web and Data Science at the University of Koblenz.','While working as a Software Engineer.',1],
+  ['v6',0,'work/react-native','Professional React Native work: Descon Guardian, an enterprise safety app with an AI copilot, and SAM Onboarding, a driver-onboarding app, as part-time evening work.','React Native, TypeScript, Auth0, Zustand, RTK Query, TanStack Query, MMKV and Tamagui.'],
+  ['v5',1,'builds/products','Building beyond the day job: Noxaro and Tradr end to end, nine React Native apps on Google Play, and open-source security tooling.','react-native-security-toolkit with its CLI, auditor and MCP server, NFSSecurity, android-security-toolkit and react-native-doc-scanner.'],
+  ['v4',0,'work/android','Added native Android at NETSOL.','Kotlin and Jetpack Compose next to Swift, SwiftUI and UIKit.'],
+  ['v3',0,'work/netsol','Joined NETSOL Technologies as a Software Engineer.','Native iOS apps for fintech, government and industrial clients, from requirements to App Store release.'],
+  ['v2',1,'builds/freelance','Freelance and client work across mobile and web.','ViewConnect for iPhone and iPad, full-stack React and Node.js for Natural Fare, Django APIs for Netpower AS, and web builds including Eline.'],
+  ['v1',2,'study/bsc','B.Sc. Computer Engineering, National University of Sciences and Technology (NUST), Islamabad.','Final-year project: electronic medical records on a private blockchain with Hyperledger Fabric.']
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const kTime=()=>{try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}).format(new Date())}catch(e){return ''}};
+const xrBlock=(cls,surf,under,attrs='')=>`<div class="xr ${cls}" ${attrs}><div class="surf">${surf}</div><div class="under" aria-hidden="true"><div class="surf">${under}</div></div></div>`;
+
+function statusBar(){return `<div class="sb"><span class="tm">${kTime()}</span><i class="di"></i><span class="ic"><span class="sig"><i style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:100%"></i></span><span class="bat"></span></span></div>`}
+function screenHTML(app,live){
+  const back=live?'<button class="back" data-home>‹ Home</button>':'';
+  if(APPS[app]&&APPS[app].icon){const a=APPS[app];
+    return `<div class="scr spl" style="background:${a.bg};color:${a.fg||'#0a1030'}">${statusBar()}<div class="pad">${back}<div class="splc"><img src="${a.icon}" alt=""><b>${a.name}</b><small>${a.store}</small></div></div><div class="illus">Real app icon · real screenshots in the case study</div><div class="hb"></div></div>`}
+  if(app==='home'){
+    const ic=[['dg','Descon',AP+'ios.descon-icon.jpg'],['sam','SAM',AP+'ios.sam-icon.jpg'],['mdealer','mDealer','car','#0e9f6e'],['kp','Workspace','doc','#1f45ff'],['nx','Noxaro',AP+'noxaro-logo.svg'],['vc','ViewConnect',AP+'ios.viewconnect-icon.jpg'],['gp','GoPractice',AP+'ios.gopractice-icon.jpg'],['tr','Tradr',AP+'tradr-icon.png'],['#services','Services','tool','#2a2d3a'],['#web','Websites','web','#0a8fd6'],['#lab','Security','shield','#5b3cc4'],['#contact','Contact','mail','#0e7a5a']];
+    return `<div class="scr home">${statusBar()}<div class="wid"><div class="t clk2">${kTime()}</div><div class="s">Koblenz · Muhammad Ahmad</div></div><div class="grid4">${ic.map(([k,l,g,c])=>{
+      const inner=g.includes('/')?`<span class="ico img"><img src="${g}" alt=""></span>${l}`:`<span class="ico" style="background:${c}">${svg(g)}</span>${l}`;
+      return k.startsWith('#')?`<a class="app" href="${k}">${inner}</a>`:`<button class="app" data-open="${k}" aria-label="Open ${APPS[k].name}">${inner}</button>`}).join('')}</div><div class="dock">${[0,1,2,4].map(i=>`<a href="#apps" data-play="${i}" aria-label="${PLAY[i][0]}, my app on Google Play"><img src="assets/apps/${PLAY[i][2]}-icon.png" alt=""></a>`).join('')}</div><div class="hb"></div></div>`}
+  if(app==='mdealer')return `<div class="scr">${statusBar()}<div class="pad">${back}<div class="h">Portfolio</div><div class="card"><small style="opacity:.6">Funded units</small><div class="big">18</div><small style="opacity:.6">2 settlements due this week</small></div>
+    <div><div class="row"><span>REQ-2041<small>Toyota Corolla</small></span><span class="chip c-wait">Pending</span></div><div class="row"><span>REQ-2038<small>Honda Civic</small></span><span class="chip c-ok">Approved</span></div><div class="row"><span>SET-0917<small>Loan settlement</small></span><span class="chip c-rev">Due in 3 days</span></div></div>
+    <div class="pbtn">${svg('cam')}Scan document</div></div><div class="illus">Illustrative, sample data</div><div class="hb"></div></div>`;
+  if(app==='kp')return `<div class="scr">${statusBar()}<div class="pad">${back}<div class="banner">${svg('lock').replace('<svg','<svg style="width:1.2em;height:1.2em;stroke:#fff;fill:none;stroke-width:2"')}Unlocked with biometrics</div><div class="h">Requests</div><div class="seg"><span>Pending · 3</span><span>Approved</span></div>
+    <div><div class="row"><span>Leave application<small>Submitted 09:12</small></span><span class="chip c-wait">Pending</span></div><div class="row"><span>Budget release form<small>Finance section</small></span><span class="chip c-rev">In review</span></div><div class="row"><span>Vehicle requisition<small>Transport office</small></span><span class="chip c-ok">Approved</span></div></div>
+    <div class="banner" style="margin-top:auto;background:#eef0f8;color:#0a1030">Offline. Changes are saved on this device.</div></div><div class="illus">Illustrative, sample data</div><div class="hb"></div></div>`;
+  return '';
+}
+
+function makeDevice(el,o){
+  const st={app:o.app,t:o.t||0,ry:0,rx:0,live:!!o.live,onApp:o.onApp};
+  let geo={};
+  function build(){
+    const L=APPS[st.app].layers;
+    el.innerHTML=`<div class="rig">${L.map(([n,s,g],i)=>{
+      const tag=`<span class="tag"><b>${n}</b><span class="s">${s}</span></span>`;
+      if(i===0)return `<div class="ly chassis" data-i="0">${tag}</div>`;
+      if(i===L.length-1)return `<div class="ly screen" data-i="${i}">${tag}${screenHTML(st.app,st.live)}</div>`;
+      return `<div class="ly pane" data-i="${i}">${tag}${svg(g)}</div>`}).join('')}</div>`;
+    layout();
+  }
+  function layout(){
+    const W=el.clientWidth;if(!W)return;el.classList.toggle('narrow',W<520);
+    const n=APPS[st.app].layers.length-1;
+    const w=Math.max(165,Math.min(o.maxW||280,W/1.9,(innerHeight-(o.vpad||190))/(2.15+n*.12)));
+    const h=w*2.05,gap=Math.min(w*.3,w*1.6/n),dy=Math.max(w*.15,34);
+    geo={w,h,gap,dy,n};
+    el.style.setProperty('--w',w+'px');el.style.setProperty('--h',h+'px');
+    el.style.height=(h+n*dy+70)+'px';
+    apply();
+  }
+  function apply(){
+    const {w,h,gap,dy,n}=geo;if(!w)return;
+    const t=st.t,ry=-44*t+st.ry,rx=4*t+st.rx,rad=ry*Math.PI/180;
+    const zmax=n*gap*t,cx=-Math.sin(rad)*zmax/2,cy=-(n*dy*t)/2+14*t;
+    el.style.setProperty('--t',t.toFixed(3));
+    const rig=el.firstElementChild;if(!rig)return;
+    rig.style.width=w+'px';rig.style.height=h+'px';
+    rig.style.transform=`translate(-50%,-50%) translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    for(const ly of rig.children){const i=+ly.dataset.i;ly.style.transform=`translate3d(0,${(i*dy*t).toFixed(1)}px,${(i*gap*t).toFixed(1)}px)`}
+  }
+  let raf=0;
+  function tween(to,ms=650){cancelAnimationFrame(raf);if(reduce){st.t=to;apply();o.onT&&o.onT(to);return}
+    const from=st.t,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/ms),e=1-(1-k)**3;st.t=from+(to-from)*e;apply();o.onT&&o.onT(st.t);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+  function setApp(a){if(a===st.app||!APPS[a])return;st.app=a;build();st.onApp&&st.onApp(a)}
+  function hi(i){for(const ly of el.querySelectorAll('.ly'))ly.classList.toggle('hi',+ly.dataset.i===i)}
+  let drag=null;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag={x:e.clientX,y:e.clientY,ry:st.ry,rx:st.rx}});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dyy=e.clientY-drag.y;st.ry=Math.max(-30,Math.min(30,drag.ry+dx*.25));if(e.pointerType==='mouse')st.rx=Math.max(-14,Math.min(14,drag.rx-dyy*.12));apply()});
+  addEventListener('pointerup',()=>{drag=null});
+  el.addEventListener('dblclick',()=>{st.ry=0;st.rx=0;apply()});
+  if(st.live)el.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){setApp(b.dataset.open);return}if(e.target.closest('[data-home]'))setApp('home')});
+  new ResizeObserver(()=>layout()).observe(el);
+  build();
+  return {st,apply,tween,setApp,hi,layout,get t(){return st.t},set t(v){st.t=v;apply()}};
+}
+
+/* Hero device: scroll takes it apart */
+const legend=$('#legend'),depthOut=$('#depthOut'),heroToggle=$('#heroToggle'),heroSec=$('#top');
+function renderLegend(a){const L=APPS[a].layers;legend.innerHTML=L.map((l,i)=>[l,i]).reverse().map(([[n,s],i])=>`<li data-i="${i}"><b>${n}</b><span>${s}</span></li>`).join('')+(a!=='home'?`<li><span><a href="#td-${a}">Read the ${APPS[a].name} teardown →</a></span></li>`:'')}
+function showT(v){depthOut.textContent=Math.round(v/.86*100)+'%';heroToggle.firstChild.textContent=v>.45?'Assemble ':'Explode '}
+const hero=makeDevice($('#heroStage'),{app:'home',t:0,live:true,vpad:250,onApp:renderLegend,onT:showT});
+renderLegend('home');
+legend.addEventListener('pointerover',e=>{const li=e.target.closest('li[data-i]');hero.hi(li?+li.dataset.i:-1)});
+legend.addEventListener('pointerleave',()=>hero.hi(-1));
+const pinned=matchMedia('(min-width:900px) and (min-height:601px)');
+function heroScroll(){if(!pinned.matches)return;const r=heroSec.getBoundingClientRect(),span=r.height-innerHeight;if(span<=0)return;const p=Math.min(1,Math.max(0,-r.top/span));hero.t=.04+p*.82;showT(hero.t)}
+addEventListener('scroll',heroScroll,{passive:true});
+heroToggle.addEventListener('click',()=>hero.tween(hero.t>.45?0:.86));
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const k=e.key.toLowerCase();
+  if(k==='e')hero.tween(hero.t>.45?0:.86);if(k==='x')setAll(!document.body.classList.contains('xall'))});
+if(pinned.matches){hero.t=0;setTimeout(()=>{if(scrollY<20)hero.tween(.18,1200)},reduce?0:600);heroScroll()}else setTimeout(()=>hero.tween(.72,1400),reduce?0:500);
+
+/* Teardowns */
+$('#arts').innerHTML=ART.map((a,ix)=>{const L=APPS[a.id].layers.slice().reverse();
+  const surf=`<h3>${a.title}</h3><div class="k">${a.chips.map((c,i)=>`<span class="${i===0?'who':''}">${c}</span>`).join('')}</div><p class="alead">${a.lead}</p><p class="mine"><b>My part.</b> ${a.role}</p>`;
+  const under=`<h3 class="ol">${a.title}</h3><p class="uh" style="margin-top:16px">// ${L.length} layers, screen to chassis</p><ol class="wire">${L.map(([n,s])=>`<li><b>${n}</b>${s}</li>`).join('')}</ol>`;
+  return `<article class="art" id="td-${a.id}" data-app="${a.id}">
+  <p class="anum"><b>${String(ix+1).padStart(2,'0')}</b> / ${String(ART.length).padStart(2,'0')} · ${a.chips[0]}</p>
+  ${xrBlock('card-x',surf,under)}
+  <div class="art-dev stage" data-dev="${a.id}" aria-hidden="true"></div>
+  <ul class="pts">${a.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <ul class="stack" aria-label="${a.title} layers">${L.map(([n,s])=>`<li><b>${n}</b> ${s}</li>`).join('')}</ul>
+  ${a.shots?`<div class="shots">${a.shots.map((u,k)=>`<img src="${u}" alt="${a.title} App Store screenshot ${k+1}" width="600" height="1300" loading="lazy">`).join('')}</div><p class="src">Screenshots as published on the store.</p>`:''}
+  ${a.links?`<div class="slinks">${a.links.map(([l,u,int])=>`<a ${int?'':'class="real" rel="noopener"'} href="${u}">${l}${int?'':' ↗'}</a>`).join('')}</div>`:''}
+  ${a.more?`<p class="more">${a.more}</p>`:''}</article>`}).join('');
+const tg=[$('#tgA'),$('#tgE')],tdNow=$('#tdNow');
+const td=makeDevice($('#tdStage'),{app:'dg',t:.8,vpad:330,onT:v=>{tg[0].setAttribute('aria-pressed',v<.5);tg[1].setAttribute('aria-pressed',v>=.5)},onApp:a=>tdNow.textContent=APPS[a].name});
+tg[0].onclick=()=>td.tween(0);tg[1].onclick=()=>td.tween(.8);
+for(const d of document.querySelectorAll('.art-dev'))makeDevice(d,{app:d.dataset.dev,t:.75,vpad:120});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)td.setApp(e.target.dataset.app)},{rootMargin:'-45% 0px -45% 0px'});
+for(const a of document.querySelectorAll('.art'))io.observe(a);
+
+const A='assets/apps/';
+$('#alist').innerHTML=PLAY.map(([n,c,id],i)=>`<li><button role="tab" id="tab-${i}" aria-selected="${i===0}" data-play="${i}"><img src="${A}${id}-icon.png" alt="" width="44" height="44" loading="lazy"><span>${n}<small>${c}</small></span></button></li>`).join('');
+const apane=$('#apane');
+function showPlay(i){const [n,c,id,,,d]=PLAY[i];
+  for(const b of document.querySelectorAll('#alist button'))b.setAttribute('aria-selected',b.dataset.play==i);
+  apane.setAttribute('aria-labelledby','tab-'+i);
+  const url=`https://play.google.com/store/apps/details?id=${id}`;
+  apane.innerHTML=xrBlock('ainfo card-x',
+    `<img class="ico" src="${A}${id}-icon.png" alt="${n} app icon" width="84" height="84"><div><h3>${n}</h3><div class="cat">${c} · React Native · Android</div><p>${d}</p></div><a class="btn sm" href="${url}" rel="noopener">Google Play ↗</a>`,
+    `<span class="ghost">icon</span><div><h3 class="ol">${n}</h3><p class="uh" style="margin:6px 0 8px">// manifest</p><dl class="spec"><dt>package</dt><dd>${id}</dd><dt>stack</dt><dd>React Native</dd><dt>platform</dt><dd>Android</dd><dt>publisher</dt><dd>Zentryx (solo, AI-assisted)</dd></dl></div><span></span>`)
+  +`<div class="shots">${[1,2,3,4].map(k=>`<img src="${A}${id}-${k}.jpg" alt="${n} Google Play screenshot ${k}" width="600" height="1067" loading="lazy">`).join('')}</div><p class="src">Screenshots as published on <a href="${url}" rel="noopener">Google Play</a>.</p>`;
+  window.registerXr&&registerXr();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;showPlay(+b.dataset.play);if(b.tagName==='A'){/* dock link scrolls via href */}});
+showPlay(0);
+
+/* Live proof */
+const LIVE=[['Descon Guardian','ios.descon-icon.jpg',AS+'6764770373','Professional'],['SAM Onboarding','ios.sam-icon.jpg',AS+'6496970947','Client'],['ViewConnect','ios.viewconnect-icon.jpg','https://apps.apple.com/us/app/viewconnect-sky-tourist/id6479976322','Part-time role'],['Go Practice','ios.gopractice-icon.jpg','https://apps.apple.com/us/app/go-practice-music/id6748659586','Client'],...PLAY.map(p=>[p[0],p[2]+'-icon.png',GP+p[2],'Own app'])];
+$('#live').innerHTML=LIVE.map(([n,i,u,l])=>`<li><a href="${u}" rel="noopener"><img src="${AP}${i}" alt="" width="62" height="62" loading="lazy"><b>${n}</b><small>${l}</small></a></li>`).join('');
+
+/* Web laptop */
+const SITES=[
+  ['noxaro','Noxaro','noxaro.app','Product build','Public website for the Noxaro VPN product, built by me with AI-assisted development alongside the two apps, the Go backend and the admin panel.','https://noxaro.app/','Next.js · TypeScript · Vercel'],
+  ['tradr','Tradr','tradr.com.au','Product build · pre-launch','A marketplace connecting Australian homeowners and builders with local tradespeople. I built the web app and backend in Next.js; the public page is currently a pre-launch waitlist.','https://tradr.com.au/','Next.js web app · pre-launch'],
+  ['elines','Eline','elines.co.uk','Freelance','An e-commerce marketplace for UK and US shoppers: categories, wishlist, cart and wholesale enquiries.','https://elines.co.uk/','Next.js · Vercel'],
+  ['descon','Descon Guardian','app.desconguardian.com','Professional project','The Descon Guardian HSE platform on the web, where teams sign in. My part is the Descon Guardian mobile app for iOS and Android, which connects to it.','https://app.desconguardian.com/','Sign-in required · app on App Store and Google Play']
+];
+const wt=$('#wtabs'),wimg=$('#wimg'),scrn=$('#scrn'),wurl=$('#wurl'),wcap=$('#wcap');
+wt.innerHTML=SITES.map((x,i)=>`<button role="tab" aria-selected="${i===0}" data-w="${i}">${x[1]}<small>${x[2]}</small></button>`).join('');
+function showSite(i){const x=SITES[i];for(const b of wt.children)b.setAttribute('aria-selected',b.dataset.w==i);
+  wimg.src='assets/sites/'+x[0]+'.jpg';wimg.alt=`${x[1]} website, full-page capture of ${x[2]}`;wurl.textContent=x[2];scrn.scrollTop=0;
+  wcap.innerHTML=`<p class="wk">${x[3]}</p><h3>${x[1]}</h3><p>${x[4]}</p><p class="src" style="margin-bottom:18px">${x[6]}</p><a class="btn sm" href="${x[5]}" rel="noopener">Visit ${x[2]} ↗</a>`}
+wt.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)showSite(+b.dataset.w)});
+showSite(0);
+let wPause=false,wVis=false,wLast=0;
+new IntersectionObserver(es=>{wVis=es[0].isIntersecting},{threshold:.3}).observe(scrn);
+for(const ev of ['pointerenter','focusin','touchstart','wheel'])scrn.addEventListener(ev,()=>wPause=true,{passive:true});
+for(const ev of ['pointerleave','focusout'])scrn.addEventListener(ev,()=>wPause=false);
+if(!reduce){const step=t=>{if(wVis&&!wPause&&t-wLast>22){wLast=t;if(scrn.scrollTop+scrn.clientHeight>=scrn.scrollHeight-2)scrn.scrollTop=0;else scrn.scrollTop+=1}requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* Security lab */
+const tEl=$('#threats'),pEl=$('#pkgs');
+const cnt=k=>PK.filter(p=>p.t.includes(k)).length;
+tEl.innerHTML=`<button aria-pressed="true" data-t="all">All packages<span>${PK.length}</span></button>`+TH.map(([h,items])=>`<h4>${h}</h4>`+items.map(([k,l])=>`<button aria-pressed="false" data-t="${k}">${l}<span>${cnt(k)}</span></button>`).join('')).join('');
+pEl.innerHTML=PK.map(p=>`<article class="pkg xr card-x" data-t="${p.t.join(' ')}"><div class="surf"><h3>${p.n}</h3><div class="meta">${p.p}</div><p>${p.d}</p><div class="lk">${p.gh?`<a href="https://github.com/programmer443/${p.gh}" rel="noopener">GitHub ↗</a>`:''}${p.npm?`<a href="https://www.npmjs.com/package/${p.npm}" rel="noopener">npm ↗</a>`:''}${p.med?'<a href="https://muhammadahmaddeveloper.medium.com" rel="noopener">Medium ↗</a>':''}</div></div>
+  <div class="under" aria-hidden="true"><div class="surf"><h3 class="ol" style="-webkit-text-stroke:.8px var(--acc)">${p.n}</h3><p class="uh" style="margin:10px 0">// threat coverage · ${p.t.length}</p><ul class="cov">${p.t.map(k=>`<li>${THL[k]}</li>`).join('')}</ul></div></div></article>`).join('');
+tEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;
+  for(const x of tEl.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
+  for(const p of pEl.children){const on=k==='all'||p.dataset.t.split(' ').includes(k);p.classList.toggle('dim',!on);p.classList.toggle('lit',on&&k!=='all')}});
+
+/* Index */
+const PR=[
+  ['mPOS','mobile','NETSOL Technologies, fintech','An iOS point-of-sale finance app.','Swift / UIKit / Storyboard',1],
+  ['mDAAS','mobile','NETSOL Technologies, fintech','An Android finance point-of-sale app with dynamic themes, real-time notifications, a file picker and number-plate text recognition.','Java / SignalR / Google ML Kit',1],
+  ['iClaim','mobile','Client project','A cross-platform insurance-claim app with real-time notifications, image upload and secure sign-in.','Flutter / GetX / MVVM / Firebase'],
+  ['PrayerApp','mobile','Independent app','Prayer times for the user’s location, with notifications, multiple languages and ad integration.','SwiftUI / MVVM / REST / Google Ads'],
+  ['QiblaApp','mobile','Independent app','Qibla direction from the on-device compass, with Hijri and Gregorian calendars in Arabic and English.','SwiftUI / MVVM / Core Location'],
+  ['SigmaDating','mobile','Client project','A dating app with an AI chatbot for personalised conversations.','SwiftUI / MVVM / AI chat'],
+  ['Altimeter','mobile','Independent app','Pressure, altitude and temperature for the current location on a map, with Apple Pay for premium features.','SwiftUI / MapKit / Apple Pay'],
+  ['eshpy','mobile','Independent app','A shopping app focused on simple navigation and checkout on iOS and Android.','React Native / JavaScript / REST'],
+  ['Natural Fare','web backend','Freelance','Full-stack work on web and mobile: React front end, Node.js backend and REST API integration.','React / Node.js / REST'],
+  ['Netpower AS','backend','Freelance','Backend development in Django: API endpoints and database work.','Python / Django'],
+  ['Streamingly','web','Startup project','An on-demand video streaming platform with an admin panel for content management.','React / Node.js','','https://www.npmjs.com/package/streamingly-app','npm'],
+  ['Article Publisher','web','Product build','A WordPress plugin that streamlines article publishing and on-page SEO.','PHP / WordPress'],
+  ['Elines LLC','web','Freelance','A company website on WordPress with a custom theme and plugins.','WordPress / PHP / CSS'],
+  ['Hinatabeauty','web','Freelance','A Shopify store for beauty products with a custom theme and analytics.','Shopify / JavaScript'],
+  ['Bloxcure EMR','academic mobile web','Academic, final-year project','Electronic medical records on a private blockchain with smart-contract access control, and patient and doctor apps.','Hyperledger Fabric / Flutter / React','','https://github.com/programmer443/Bloxcure-React','GitHub'],
+  ['Heartbook and Basic Vitals','lab mobile','Project','A Flutter chat app with its own server, and a basic vitals app.','Flutter / Dart','','https://github.com/programmer443/Basic-Vitals-App','GitHub'],
+  ['Interview prep and job automation','lab backend','Open source','Real interview questions from tech companies, plus Python scripts that automate parts of job applications.','Python','','https://github.com/programmer443/Companies-Interview-Info_Prep','GitHub'],
+  ['BluetoothKit iOS demo','lab mobile','Experiment','An iOS Bluetooth demo app.','Swift','','https://github.com/programmer443/BluetoothKit-iOSDemo','GitHub'],
+  ['RulerView','lab mobile','Experiment','A ruler-style custom view for iOS.','Swift','','https://github.com/programmer443/RulerView','GitHub'],
+  ['mapbox_model_example','lab mobile','Experiment','3D models placed on a Mapbox map, from the ViewConnect work.','Swift / Mapbox','','https://github.com/programmer443/mapbox_model_example','GitHub'],
+  ['ocr-module','lab mobile','Experiment','A native Android OCR module.','Kotlin','','https://github.com/programmer443/ocr-module','GitHub'],
+  ['HouseQ','lab mobile','Experiment','A real-estate app UI built in Swift.','Swift','','https://github.com/programmer443/HouseQ','GitHub'],
+  ['Face recognition','lab web','Experiment','Face detection in the browser with React, and a Python face-recognition script.','React / Python','','https://github.com/programmer443/face_detector','GitHub']
+];
+const FL=[['all','All'],['mobile','Mobile'],['web','Web'],['backend','Backend'],['academic','Academic'],['lab','Experiments']];
+const fEl=$('#flt'),ixEl=$('#ix');
+fEl.innerHTML=FL.map(([k,l],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${l}<span>${k==='all'?PR.length:PR.filter(p=>p[1].split(' ').includes(k)).length}</span></button>`).join('');
+ixEl.innerHTML=PR.map(([n,c,ty,d,st,pro,url,lk],i)=>`<li data-c="${c}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="ty${pro?' pro':''}">${ty}</span><div><h3>${n}</h3><p>${d}</p></div><span class="st">${st.replaceAll(' / ',' · ')}</span>${url?`<a href="${url}" rel="noopener">${lk} ↗</a>`:'<span></span>'}</li>`).join('');
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;for(const x of fEl.children)x.setAttribute('aria-pressed',x===b);for(const c of ixEl.children)c.hidden=!(k==='all'||c.dataset.c.split(' ').includes(k))});
+
+/* Commit log */
+const LC=['var(--acc)','var(--blue)','var(--orange)'];
+$('#log').innerHTML=LOG.map(([v,lane,br,a,b,cur])=>`<li class="${cur?'cur':''}" style="--lane:${[1,2,0][lane]};--c:${LC[lane]}"><span class="node"></span><div class="ref">${cur?'<span class="head">HEAD</span>':''}<span>${v}</span><span class="br">${br}</span></div><p>${a}</p>${b?`<small>${b}</small>`:''}</li>`).join('');
+
+/* Contact */
+const addr=$('#addr').textContent,ml=$('#mailto'),uSub=$('#uSubject');
+function setMail(){const k=document.querySelector('input[name=kind]:checked').value,s=k+' for Muhammad Ahmad';ml.href=`mailto:${addr}?subject=${encodeURIComponent(s)}`;uSub.textContent=s}
+$('#opts').addEventListener('change',setMail);setMail();
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(addr);b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents($('#addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)});
+
+/* X-ray lens */
+const lens=$('#lens'),xbtn=$('#xbtn');let xrs=[...document.querySelectorAll('.xr')];window.registerXr=()=>{xrs=[...document.querySelectorAll('.xr')]};
+let mx=-999,my=-999,lraf=0,tgt=null;
+function updLens(){lraf=0;let over=false;
+  for(const el of xrs){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+    el.style.setProperty('--x',(mx-r.left)+'px');el.style.setProperty('--y',(my-r.top)+'px');
+    if(mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom)over=true}
+  lens.classList.toggle('on',over&&!(tgt&&tgt.closest('a,button,input,label')));
+  lens.style.translate=`${mx}px ${my}px`;lens.style.transform='';}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;tgt=e.target;if(!lraf)lraf=requestAnimationFrame(updLens)});
+addEventListener('scroll',()=>{if(mx>-999&&!lraf)lraf=requestAnimationFrame(updLens)},{passive:true});
+document.addEventListener('pointerleave',()=>lens.classList.remove('on'));
+function setAll(on){document.body.classList.toggle('xall',on);xbtn.setAttribute('aria-pressed',on);
+  if(on&&mx===-999)for(const el of xrs){el.style.setProperty('--x','50%');el.style.setProperty('--y','40%')}}
+xbtn.addEventListener('click',()=>setAll(!document.body.classList.contains('xall')));
+
+/* Depth rail, sheet and section label */
+const secs=[...document.querySelectorAll('[data-sec]')],rail=$('#rail'),sheet=$('#sheet'),menuBtn=$('#menuBtn');
+rail.innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}"><span>${s.dataset.sec}</span>z ${s.dataset.z}</a></li>`).join('');
+sheet.innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.sec}<small>z ${s.dataset.z}</small></a>`).join('');
+menuBtn.addEventListener('click',()=>{const o=sheet.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+const wZ=$('#whereZ'),wN=$('#whereN');
+const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target;wZ.textContent=s.dataset.z;wN.textContent=s.dataset.sec;for(const a of rail.querySelectorAll('a'))a.classList.toggle('cur',a.dataset.id===s.id)}},{rootMargin:'-45% 0px -50% 0px'});
+for(const s of secs)so.observe(s);
+
+const tick=()=>{const t=kTime();for(const x of document.querySelectorAll('.sb .tm,.clk2'))x.textContent=t};
+setInterval(tick,15000);
+}
+</script>
 </body>
-
 </html>
